@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- v2.3 · 2026.11 -->
+<!-- v3.0 · 2026.12 -->
 <title>클래시움 연주 용역 계약서</title>
 <style>
 :root{
@@ -312,6 +312,45 @@ body.admin .admin-badge{display:inline-flex}
 .b-row .b-form-wrap{display:flex;flex-direction:column;gap:0}
 .b-head{grid-template-columns:1.1fr .9fr 1fr .8fr 26px}
 
+/* ============================================================
+   v3.0 — 3중 본인 확인 잠금 게이트 (성함 · 연락처 · 6자리 코드)
+   블랙 & 화이트 미니멀(클래시움 아이덴티티)
+   ============================================================ */
+body.gated{padding-bottom:0}
+.gate{max-width:520px;margin:0 auto;min-height:100dvh;background:#ffffff;color:#141414;border-top:3px solid #141414;box-shadow:0 0 40px rgba(60,40,20,.07)}
+.gate-in{max-width:420px;margin:0 auto;padding:34px 22px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
+.gate-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}
+.gate-logo{width:152px;height:30px;display:block}
+.gate-kicker{font-size:9.5px;letter-spacing:.24em;color:#8a8a8a;font-weight:600;margin:0}
+.gate-lock{margin:0 0 18px;line-height:0}
+.gate-title{font-family:var(--serif);font-size:31px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px;line-height:1.25}
+.gate-desc{font-size:13px;line-height:1.68;color:#5a5a5a;margin:0 0 26px;letter-spacing:-.01em}
+.gate-desc b{color:#141414;font-weight:700}
+.g-field{margin-bottom:16px}
+.g-field label{display:block;font-size:10.5px;font-weight:700;color:#141414;letter-spacing:.06em;margin-bottom:7px}
+.g-field input{width:100%;height:54px;border:1px solid #d8d8d8;border-radius:0;background:#ffffff;padding:0 14px;font-size:17px;font-family:var(--sans);color:#141414;letter-spacing:-.01em}
+.g-field input::placeholder{color:#b8b8b8;font-size:15px;letter-spacing:-.01em}
+.g-field input:focus{outline:none;border-color:#141414;box-shadow:0 0 0 1px #141414}
+.g-field input.invalid{border-color:#141414;background:#f7f7f5}
+.g-field input.g-code{letter-spacing:.32em;font-weight:700;font-size:19px;text-transform:uppercase;font-family:"Helvetica Neue",Helvetica,Arial,var(--sans)}
+.g-field input.g-code::placeholder{letter-spacing:-.01em;font-weight:400;font-size:15px;font-family:var(--sans)}
+.g-hint{font-size:11px;color:#8a8a8a;margin:6px 0 0;line-height:1.5}
+.gate-err{margin:0 0 14px;padding:11px 13px;border:1px solid #141414;border-left:4px solid #141414;background:#f7f7f5;font-size:12.5px;line-height:1.55;color:#141414;letter-spacing:-.01em}
+.gate-btn{width:100%;height:56px;border:0;border-radius:0;background:#141414;color:#ffffff;font-size:15px;font-weight:700;letter-spacing:.01em;font-family:var(--sans);cursor:pointer;margin-top:6px}
+.gate-btn:active{background:#000000}
+.gate-btn:disabled{background:#9a9a9a;cursor:default}
+.gate-note{margin-top:24px;border-top:1px solid #e4e4e4;padding-top:14px}
+.gate-note p{margin:0 0 4px;font-size:11px;color:#8a8a8a;line-height:1.55;letter-spacing:-.01em}
+.gate-demo{margin-top:14px;border:1px dashed #141414;padding:10px 12px;font-size:11.5px;line-height:1.65;background:#fafafa;letter-spacing:-.01em}
+.gate-demo b{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:3px}
+.gate-demo em{font-style:normal;font-weight:700}
+.gate-demo button{margin-top:5px;background:none;border:0;padding:0;font:inherit;font-size:11px;color:#141414;text-decoration:underline;cursor:pointer}
+.gate-foot{margin-top:auto;padding-top:26px;text-align:center;font-size:9.5px;letter-spacing:.3em;color:#9a9a9a}
+.verified-chip{display:inline-flex;align-items:center;gap:5px;margin:9px 0 0;padding:3px 10px;border:1px solid #141414;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.01em;color:#141414;background:#ffffff}
+.verified-chip i{font-style:normal;font-weight:700}
+input.verified-input{background:#f7f7f5;border-color:#cfcfcf;color:#141414}
+.name-lock-hint{margin:6px 0 0;font-size:11px;color:var(--ink-3);line-height:1.45}
+
 /* 인쇄 / PDF */
 @media print{
   @page{size:A4;margin:15mm 14mm 15mm}
@@ -344,7 +383,53 @@ body.admin .admin-badge{display:inline-flex}
 
 <div class="test-banner" id="testBanner" hidden>테스트 모드 — 실제 시트에는 저장되지 않습니다</div>
 
-<div class="app" id="app">
+<!-- v3.0 — 본인 확인 잠금 게이트: 확인 전에는 계약서(#app)가 보이지 않는다 -->
+<div class="gate" id="gate">
+  <div class="gate-in">
+    <div class="gate-head">
+      <svg class="gate-logo" viewBox="0 0 240 46" role="img" aria-label="CLASSIUM">
+        <text x="120" y="20" text-anchor="middle" fill="#141414" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18.5" font-weight="300" letter-spacing="7.2">CLASSIUM</text>
+        <line x1="86" y1="29.5" x2="154" y2="29.5" stroke="rgba(20,20,20,.34)" stroke-width="1"/>
+        <text x="120" y="42" text-anchor="middle" fill="#8a8a8a" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="8" letter-spacing="3.6">클래시움</text>
+      </svg>
+      <p class="gate-kicker">TANTI</p>
+    </div>
+    <div class="gate-lock" aria-hidden="true">
+      <svg width="20" height="24" viewBox="0 0 20 24" fill="none"><rect x="1" y="10" width="19" height="13" rx="2" stroke="#141414" stroke-width="1.5"/><path d="M5.5 10V6.5a4.5 4.5 0 0 1 9 0V10" stroke="#141414" stroke-width="1.5"/><circle cx="10.5" cy="16.5" r="1.4" fill="#141414"/></svg>
+    </div>
+    <h1 class="gate-title">본인 확인</h1>
+    <p class="gate-desc">안내받은 <b>성함 · 휴대전화 번호 · 6자리 코드</b>를 입력하시면<br>본인의 연주 일정과 계약서가 열립니다.</p>
+    <form id="gateForm" novalidate autocomplete="off">
+      <div class="g-field">
+        <label for="gName">성함</label>
+        <input type="text" id="gName" name="gate-name" placeholder="실명을 입력해 주세요" autocomplete="off" autocapitalize="words" maxlength="40" enterkeyhint="next">
+      </div>
+      <div class="g-field">
+        <label for="gPhone">휴대전화 번호</label>
+        <input type="tel" id="gPhone" name="gate-phone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="off" maxlength="13" enterkeyhint="next">
+      </div>
+      <div class="g-field">
+        <label for="gCode">본인 확인 코드 (6자리)</label>
+        <input type="text" id="gCode" name="gate-code" class="g-code" placeholder="영문·숫자 6자리" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="6" enterkeyhint="go">
+        <p class="g-hint">클래시움에서 카카오톡으로 안내받은 6자리 코드를 입력해 주세요.</p>
+      </div>
+      <p class="gate-err" id="gateErr" role="alert" hidden></p>
+      <button type="submit" class="gate-btn" id="gateBtn">본인 확인하고 계약서 열기</button>
+    </form>
+    <div class="gate-note">
+      <p>본인 확인 전에는 연주 일정과 연주료가 표시되지 않습니다.</p>
+      <p>본인 확인 코드는 계약 서명이 완료되면 자동으로 만료됩니다.</p>
+    </div>
+    <div class="gate-demo" id="gateDemo" hidden>
+      <b>테스트 모드 미리보기</b>
+      <span>성함 <em>조은수</em> · 연락처 <em>010-1234-5678</em> · 코드 <em>K7M92P</em></span>
+      <br><button type="button" id="gateDemoFill">예시값 채워 보기</button>
+    </div>
+    <p class="gate-foot">© CLASSIUM</p>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
   <header class="hdr">
     <div class="hdr-top">
       <div class="brand"><span class="brand-mark">C</span>클래시움<span class="admin-badge" id="adminBadge" role="button" tabindex="0">관리자 모드 ✕</span></div>
@@ -357,6 +442,7 @@ body.admin .admin-badge{display:inline-flex}
     </div>
     <h1 class="doc-title">연주 용역 계약서</h1>
     <p class="doc-sub" id="docSub">협업기관 탄티 공연 전용 · 3.3% 프리랜서 연주 용역</p>
+    <p class="verified-chip" id="verifiedChip" hidden><i>✓</i> 본인 확인 완료<span id="verifiedWho"></span></p>
     <ol class="steps" id="steps">
       <li data-s="1"><span>1</span>계약서</li>
       <li data-s="2"><span>2</span>정보</li>
@@ -435,7 +521,7 @@ body.admin .admin-badge{display:inline-flex}
 
       <div class="card">
         <div class="card-h"><h2>연주자 정보</h2><span class="sub">을 · 세금 신고용</span></div>
-        <div class="field"><label>성명 <span class="req">*</span></label><input type="text" id="name" placeholder="실명" autocomplete="name"><p class="err" id="errName">성명을 입력해 주세요.</p></div>
+        <div class="field"><label>성명 <span class="req">*</span></label><input type="text" id="name" placeholder="실명" autocomplete="name"><p class="name-lock-hint" id="nameLockHint" hidden>본인 확인 시 입력한 성함으로 고정됩니다.</p><p class="err" id="errName">성명을 입력해 주세요.</p></div>
         <div class="field">
           <label>기본 악기 <span class="req">*</span></label>
           <div class="chips" id="instChips" role="radiogroup" aria-label="기본 악기">
@@ -460,7 +546,7 @@ body.admin .admin-badge{display:inline-flex}
           <p class="hint">체크하고 그 일정의 악기만 바꾸면, 나머지 일정은 기본 악기를 그대로 따릅니다.</p>
           <div class="perdate" id="instPerDate" hidden></div>
         </div>
-        <div class="field"><label>연락처 <span class="req">*</span></label><input type="tel" id="phone" inputmode="numeric" placeholder="010-0000-0000"><p class="err" id="errPhone">연락처를 입력해 주세요.</p></div>
+        <div class="field"><label>연락처 <span class="req">*</span></label><input type="tel" id="phone" inputmode="numeric" placeholder="010-0000-0000"><p class="name-lock-hint" id="phoneLockHint" hidden>본인 확인 시 입력한 연락처로 고정됩니다.</p><p class="err" id="errPhone">연락처를 입력해 주세요.</p></div>
         <div class="field">
           <label>주민등록번호 <span class="req">*</span></label>
           <input type="text" id="rrn" inputmode="numeric" placeholder="000000-0000000" autocomplete="off">
@@ -668,7 +754,7 @@ body.admin .admin-badge{display:inline-flex}
 
 <div class="print-root" id="printRoot" aria-hidden="true"></div>
 
-<button type="button" id="adminDot" aria-label="관리자 모드 열기" title="관리자">·</button>
+<button type="button" id="adminDot" aria-label="관리자 모드 열기" title="관리자" hidden>·</button>
 
 <datalist id="instOptions">
   <option value="Piano"></option><option value="Keyboard"></option><option value="Violin"></option>
@@ -729,7 +815,7 @@ var CONFIG = {
     email: "classium_@naver.com"
   },
   template: "classium-freelance-performance-v1",
-  version: "v2.3 · 2026.11",
+  version: "v3.0 · 2026.12",
   /* 특별연주(약 1시간) 1회 기준 연주료 */
   specialFee: 100000,
   /* 서버 자동 저장을 붙일 자리입니다. 비워 두면 이 기기(브라우저)에만 저장됩니다.
@@ -1198,12 +1284,7 @@ function applyQuery(){
   if(d){
     try{
       var obj = JSON.parse(b64uToStr(d));
-      if(obj.name) state.name = String(obj.name);
-      var qInst = (obj.inst != null ? obj.inst : obj.instrument);
-      if(qInst != null && qInst !== "") state.instrument = Array.isArray(qInst) ? qInst.join(", ") : String(qInst);
-      if(obj.month) state.month = String(obj.month);
-      if(obj.place) state.place = String(obj.place);
-      if(obj.items) state.items = normItems(obj.items);
+      applyPayloadObj(obj);
       personal = true;
     }catch(e){}
   }
@@ -1238,6 +1319,25 @@ function applyQuery(){
 function hasPersonalQuery(){
   var q = new URLSearchParams(location.search);
   return !!(q.get("d") || q.get("items") || q.get("month") || q.get("name"));
+}
+/* v3.0 — 서버(본인 확인 후) 또는 미리보기 링크(?d=)가 건네준 한 사람분 일정·연주료를 상태에 반영한다. */
+function applyPayloadObj(obj){
+  if(!obj || typeof obj !== "object") return false;
+  if(obj.name) state.name = String(obj.name);
+  var qInst = (obj.inst != null ? obj.inst : obj.instrument);
+  if(qInst != null && qInst !== "") state.instrument = Array.isArray(qInst) ? qInst.join(", ") : String(qInst);
+  if(obj.month) state.month = String(obj.month);
+  if(obj.place) state.place = String(obj.place);
+  if(obj.items) state.items = normItems(obj.items);
+  if(state.items.length && !state.month){
+    var mm = /^(\d{4})-(\d{2})/.exec(state.items[0].date);
+    if(mm) state.month = mm[1] + "-" + mm[2];
+  }
+  if(state.month){
+    var r = monthRange(state.month);
+    if(r){ state.start = r.start; state.end = r.end; }
+  }
+  return true;
 }
 function clearPerformerData(){
   state.name = ""; state.instrument = ""; state.phone = "";
@@ -2062,6 +2162,8 @@ var saveTimer = null;
 var savedStep = 1;
 function saveDraft(){
   clearTimeout(saveTimer);
+  /* v3.0 — 본인 확인을 통과한 화면의 연주자 정보·일정은 이 기기에 저장하지 않는다. */
+  if(VERIFIED) return;
   /* v1.7 — 개인 링크(?d=·?name= 등)에서는 이 기기에 아무것도 저장하지 않는다.
      기본 URL 초안만 저장하되, 연주자 개인정보·서명·일정은 빼고 공연 조건만 남긴다.
      그래서 기본 링크를 열어도 다른 사람의 정보가 되살아나지 않는다. */
@@ -2076,7 +2178,7 @@ function saveDraft(){
   }, 400);
 }
 function loadDraft(){
-  if(hasPersonalQuery()) return false;
+  if(hasPersonalQuery() || VERIFIED) return false;
   try{
     var raw = localStorage.getItem(BASE_KEY);
     if(!raw) return false;
@@ -2945,6 +3047,10 @@ function canonicalPayload(){
     app: "classium-contract",
     template: CONFIG.template,
     version: CONFIG.version,
+    source: "tanti",
+    sourceLabel: "탄티 공연",
+    code: GATE_CODE || "",
+    verifiedAt: GATE_AT || "",
     contractNo: state.no,
     issuedAt: state.issuedISO,
     signedAt: state.signedISO,
@@ -3398,6 +3504,13 @@ function bMake(){
   if(!name){ msg.textContent = "성명을 넣어 주세요."; $("#bName").focus(); return; }
   if(!items.length){ msg.textContent = "일정을 한 건 이상 넣어 주세요."; return; }
   $("#bOut").hidden = false;
+  /* v3.0 — 실제 서버 모드에서는 개인별 링크 대신 공통 링크 + 6자리 코드를 쓴다. */
+  if(!TEST_MODE){
+    $("#bUrl").value = location.href.split("#")[0].split("?")[0];
+    msg.textContent = "3중 잠금 버전에서는 연주자별 링크 대신 공통 링크 하나와 본인 확인 코드 6자리를 카카오톡으로 안내합니다. 코드는 클래시움에서 발급해 '계약 코드 발급' 시트에 넣습니다.";
+    bUpdateTotal();
+    return;
+  }
   $("#bUrl").value = bBuildURL();
   msg.textContent = (location.protocol === "file:")
     ? "지금은 파일로 열린 상태라 이 링크는 이 기기에서만 열려요. 호스팅한 주소에서 만들면 카톡으로 보낼 수 있어요."
@@ -3419,6 +3532,7 @@ function bCopy(){
   } else fallback();
 }
 function bOpen(){
+  if(!TEST_MODE){ bMake(); return; }
   var items = bRowsData();
   if(!$("#bName").value.trim() || !items.length){ bMake(); return; }
   var url = bBuildURL();
@@ -3455,6 +3569,7 @@ function resetAll(){
   $("#draftBanner").classList.remove("show");
   $("#shareMsg").classList.remove("show");
   setStep(1);
+  relockApp();
 }
 
 var resetArmed = false;
@@ -3468,6 +3583,294 @@ function askReset(btn){
   }
   resetArmed = false;
   resetAll();
+}
+
+/* ============================================================
+   v3.0 — 3중 본인 확인 게이트 (성함 · 연락처 · 6자리 코드)
+   — 확인 전에는 계약서 화면(#app)을 보여 주지 않고,
+     URL의 어떤 값도 코드·성함·연락처 입력에 채우지 않는다.
+   — 서버(Apps Script)가 세 값이 모두 정확히 맞을 때만 그 사람의 일정·연주료를 내려준다.
+   ============================================================ */
+var VERIFIED = false;
+var GATE_CODE = "";
+var GATE_NAME = "";
+var GATE_PHONE = "";
+var GATE_AT = "";
+var gateBusy = false;
+var gateTimer = null;
+var gateCbSeq = 0;
+
+/* ?test=1 미리보기 전용 예시(실제 서버·시트와 무관) */
+var DEMO_ACCESS = {
+  name: "조은수", phone: "01012345678", code: "K7M92P",
+  payload: {
+    v: 2, name: "조은수", inst: "Piano", month: "2026-12",
+    place: "탄티(부산광역시 기장군 정관읍 달음산길 37)",
+    items: [
+      {"date":"2026-12-10","time":"1부 20:00~20:30 / 2부 21:30~22:00","form":"평일 듀오","fee":"80000"},
+      {"date":"2026-12-15","time":"1부 20:00~20:30 / 2부 21:30~22:00","form":"평일 듀오","fee":"80000"},
+      {"date":"2026-12-23","time":"1부만 진행 20:00~21:00","form":"앙상블","fee":"100000","inst":"Keyboard","note":"크리스마스 특별연주"},
+      {"date":"2026-12-26","time":"1부 19:30~20:00 / 2부 21:00~21:30","form":"주말 트리오","fee":"80000","note":"주말 트리오"},
+      {"date":"2026-12-29","time":"1부 20:00~20:30 / 2부 21:30~22:00","form":"평일 듀오","fee":"80000"}
+    ]
+  }
+};
+
+function normNameKey(v){ return String(v == null ? "" : v).trim().replace(/\s+/g, "").toLowerCase(); }
+function normPhoneKey(v){
+  var d = digits(v);
+  if(d.indexOf("82") === 0 && d.length >= 12 && d.charAt(2) === "1") d = "0" + d.slice(2);
+  return d;
+}
+function normCodeKey(v){ return String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+
+function gateSetErr(msg){
+  var el = $("#gateErr");
+  if(!el) return;
+  if(msg){ el.textContent = msg; el.hidden = false; }
+  else { el.textContent = ""; el.hidden = true; }
+}
+function gateSetBusy(on, label){
+  gateBusy = !!on;
+  var btn = $("#gateBtn");
+  if(!btn) return;
+  btn.disabled = !!on;
+  btn.textContent = on ? (label || "확인 중…") : "본인 확인하고 계약서 열기";
+}
+function gateLockCountdown(sec){
+  if(gateTimer){ clearInterval(gateTimer); gateTimer = null; }
+  var until = Date.now() + Math.max(1, Number(sec) || 600) * 1000;
+  function tick(){
+    var left = Math.ceil((until - Date.now()) / 1000);
+    if(left <= 0){
+      clearInterval(gateTimer); gateTimer = null;
+      gateSetBusy(false);
+      gateSetErr("");
+      return;
+    }
+    var m = Math.floor(left / 60), s = left % 60;
+    gateSetErr("본인 확인에 5회 실패하여 잠시 잠겼습니다. " + m + "분 " + pad2(s) + "초 후에 다시 시도해 주세요.");
+    gateSetBusy(true, "다시 시도까지 " + m + ":" + pad2(s));
+  }
+  tick();
+  gateTimer = setInterval(tick, 1000);
+}
+function stripSensitiveQuery(){
+  try{
+    var u = new URL(location.href);
+    var keys = ["code","name","phone","d","items","month","inst","instrument","fee","place","start","end","wd","we"];
+    var changed = false;
+    keys.forEach(function(k){ if(u.searchParams.has(k)){ u.searchParams.delete(k); changed = true; } });
+    if(changed) history.replaceState(null, "", u.pathname + (u.search ? u.search : "") + u.hash);
+  }catch(e){}
+}
+function jsonpGet(params, onOk, onFail, timeoutMs){
+  if(!CONFIG.endpoint){ if(onFail) onFail(new Error("no endpoint")); return; }
+  var cb = "__classium_gate_cb_" + (++gateCbSeq) + "_" + Math.floor(Math.random() * 1e6);
+  var script = document.createElement("script");
+  var settled = false, timer = null;
+  function finish(){
+    if(settled) return; settled = true;
+    if(timer) clearTimeout(timer);
+    try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
+    if(script.parentNode) script.parentNode.removeChild(script);
+  }
+  timer = setTimeout(function(){ finish(); if(onFail) onFail(new Error("timeout")); }, timeoutMs || 15000);
+  window[cb] = function(data){ finish(); if(onOk) onOk(data); };
+  script.onerror = function(){ finish(); if(onFail) onFail(new Error("network")); };
+  var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+  script.src = CONFIG.endpoint + (CONFIG.endpoint.indexOf("?") >= 0 ? "&" : "?") + "callback=" + encodeURIComponent(cb) + "&" + qs + "&_=" + Date.now();
+  document.head.appendChild(script);
+}
+function openVerifiedChip(){
+  var chip = $("#verifiedChip");
+  if(!chip) return;
+  var who = $("#verifiedWho");
+  if(who) who.textContent = state.name ? " · " + state.name + " 님" : "";
+  chip.hidden = false;
+}
+function lockIdentityFields(){
+  ["#name", "#phone"].forEach(function(sel){
+    var el = $(sel);
+    if(!el) return;
+    el.readOnly = true;
+    el.classList.add("verified-input");
+  });
+  var n = $("#nameLockHint"), p = $("#phoneLockHint");
+  if(n) n.hidden = false;
+  if(p) p.hidden = false;
+}
+function unlockIdentityFields(){
+  ["#name", "#phone"].forEach(function(sel){
+    var el = $(sel);
+    if(!el) return;
+    el.readOnly = false;
+    el.classList.remove("verified-input");
+  });
+  var n = $("#nameLockHint"), p = $("#phoneLockHint");
+  if(n) n.hidden = true;
+  if(p) p.hidden = true;
+}
+
+function unlockApp(res){
+  res = res || {};
+  VERIFIED = true;
+  clearTimeout(saveTimer);
+  GATE_CODE = normCodeKey(res.code || "");
+  GATE_NAME = String(res.name || "").trim();
+  GATE_PHONE = normPhoneKey(res.phone || "");
+  GATE_AT = new Date().toISOString();
+
+  clearPerformerData();
+  state.sig = null; state.signedISO = ""; state.hash = "";
+  var payload = res.payload || {};
+  applyPayloadObj(payload);
+  /* 테스트 미리보기에서 ?d= / ?items= 등을 함께 넘긴 경우에는 그 일정으로 덮어 미리 본다. */
+  if(res.demo && hasPersonalQuery()) applyQuery();
+  if(res.demo){
+    if(!state.name) state.name = GATE_NAME;
+    if(!digits(state.phone)) state.phone = GATE_PHONE;
+  } else {
+    state.name = GATE_NAME || state.name;
+    state.phone = GATE_PHONE || digits(state.phone);
+  }
+
+  $("#gate").hidden = true;
+  $("#app").hidden = false;
+  var dot = $("#adminDot"); if(dot) dot.hidden = false;
+  document.body.classList.remove("gated");
+  openVerifiedChip();
+  lockIdentityFields();
+
+  var bn = $("#draftBanner");
+  if(bn){
+    var txt = bn.querySelector("span");
+    if(txt) txt.textContent = (state.name ? state.name + " 님" : "본인") + "의 " + (fmtMonth(state.month) || "") +
+      (hasSchedule() ? " 일정 " + state.items.length + "건" : "") + "을 불러왔어요.";
+    var disc = $("#btnDiscard"); if(disc) disc.hidden = true;
+    bn.classList.add("show");
+  }
+
+  fillForm();
+  setStep(1, false);
+  renderContract();
+  sig.updatePlaceholder();
+  updateFab();
+  window.scrollTo(0, 0);
+}
+
+function showGate(){
+  var gate = $("#gate"); if(gate) gate.hidden = false;
+  var app = $("#app"); if(app) app.hidden = true;
+  var dot = $("#adminDot"); if(dot) dot.hidden = true;
+  document.body.classList.add("gated");
+}
+
+function relockApp(){
+  VERIFIED = false;
+  GATE_CODE = ""; GATE_NAME = ""; GATE_PHONE = ""; GATE_AT = "";
+  if(gateTimer){ clearInterval(gateTimer); gateTimer = null; }
+  gateBusy = false;
+  gateSetBusy(false);
+  gateSetErr("");
+  ["#gName", "#gPhone", "#gCode"].forEach(function(sel){
+    var el = $(sel);
+    if(el){ el.value = ""; markInvalid(el, false); }
+  });
+  var chip = $("#verifiedChip"); if(chip) chip.hidden = true;
+  unlockIdentityFields();
+  showGate();
+  window.scrollTo(0, 0);
+}
+
+function gateVerifyDemo(name, phone, code){
+  var ok = (normNameKey(name) === normNameKey(DEMO_ACCESS.name)) &&
+           (normPhoneKey(phone) === DEMO_ACCESS.phone) &&
+           (normCodeKey(code) === DEMO_ACCESS.code);
+  if(!ok){
+    markInvalid($("#gCode"), true);
+    gateSetErr("입력한 정보가 일치하지 않습니다. (테스트 예시: 성함 조은수 · 연락처 010-1234-5678 · 코드 K7M92P)");
+    return;
+  }
+  var payload = JSON.parse(JSON.stringify(DEMO_ACCESS.payload));
+  unlockApp({ name: DEMO_ACCESS.name, phone: DEMO_ACCESS.phone, code: DEMO_ACCESS.code, payload: payload, demo: true });
+}
+
+function gateSubmit(ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  if(gateBusy) return;
+  var nameEl = $("#gName"), phoneEl = $("#gPhone"), codeEl = $("#gCode");
+  if(!nameEl || !phoneEl || !codeEl) return;
+  var name = nameEl.value.trim();
+  var phone = digits(phoneEl.value);
+  var code = normCodeKey(codeEl.value);
+  [nameEl, phoneEl, codeEl].forEach(function(el){ markInvalid(el, false); });
+  gateSetErr("");
+  if(!name){ markInvalid(nameEl, true); gateSetErr("성함을 입력해 주세요."); try{ nameEl.focus(); }catch(e){} return; }
+  if(phone.length < 10 || phone.length > 11){ markInvalid(phoneEl, true); gateSetErr("휴대전화 번호를 정확히 입력해 주세요. (예: 010-1234-5678)"); try{ phoneEl.focus(); }catch(e){} return; }
+  if(code.length !== 6){ markInvalid(codeEl, true); gateSetErr("본인 확인 코드 6자리를 입력해 주세요."); try{ codeEl.focus(); }catch(e){} return; }
+  if(TEST_MODE){ gateVerifyDemo(name, phone, code); return; }
+  if(!CONFIG.endpoint){ gateSetErr("본인 확인 서버가 아직 연결되지 않았습니다. 클래시움에 문의해 주세요."); return; }
+  gateSetBusy(true, "본인 확인 중…");
+  jsonpGet({ action: "verifyContractCode", name: name, phone: phone, code: code }, function(res){
+    gateSetBusy(false);
+    if(!res || typeof res !== "object"){ gateSetErr("확인 서버의 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+    if(res.ok === true && res.payload && typeof res.payload === "object"){
+      unlockApp({ name: String(res.name || name), phone: digits(res.phone || phone), code: code, payload: res.payload });
+      return;
+    }
+    markInvalid(codeEl, true);
+    if(res.locked){
+      gateSetErr(res.error || "본인 확인에 5회 실패하여 잠시 잠겼습니다. 잠시 후 다시 시도해 주세요.");
+      gateLockCountdown(Number(res.retryAfter) || 600);
+      return;
+    }
+    var msg = res.error || "입력한 정보가 일치하지 않습니다. 성함·연락처·본인 확인 코드를 다시 확인해 주세요.";
+    if(res.remaining != null && res.remaining > 0) msg += " (남은 시도 " + res.remaining + "회)";
+    gateSetErr(msg);
+  }, function(){
+    gateSetBusy(false);
+    gateSetErr("확인 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+  });
+}
+
+function initGate(){
+  var gName = $("#gName"), gPhone = $("#gPhone"), gCode = $("#gCode");
+  /* 코드·성함·연락처는 URL에서 절대 채우지 않는다. 항상 빈 칸에서 시작한다. */
+  if(gName) gName.value = "";
+  if(gPhone) gPhone.value = "";
+  if(gCode) gCode.value = "";
+  var form = $("#gateForm");
+  if(form) form.addEventListener("submit", gateSubmit);
+  if(gPhone){
+    bindMask(gPhone, maskPhoneDigits, 11, function(){ markInvalid(gPhone, false); });
+    gPhone.addEventListener("input", function(){ gateSetErr(""); });
+  }
+  if(gCode){
+    gCode.addEventListener("input", function(){
+      var out = normCodeKey(gCode.value).slice(0, 6);
+      if(gCode.value !== out) gCode.value = out;
+      markInvalid(gCode, false);
+      gateSetErr("");
+    });
+  }
+  if(gName) gName.addEventListener("input", function(){ markInvalid(gName, false); gateSetErr(""); });
+
+  var demo = $("#gateDemo");
+  if(demo && TEST_MODE){
+    demo.hidden = false;
+    var fill = $("#gateDemoFill");
+    if(fill) fill.addEventListener("click", function(){
+      if(gName) gName.value = DEMO_ACCESS.name;
+      if(gPhone) gPhone.value = maskPhoneDigits(DEMO_ACCESS.phone);
+      if(gCode) gCode.value = DEMO_ACCESS.code;
+      [gName, gPhone, gCode].forEach(function(el){ if(el) markInvalid(el, false); });
+      gateSetErr("");
+    });
+  } else if(demo){ demo.hidden = true; }
+
+  if(!TEST_MODE) stripSensitiveQuery();
+  showGate();
 }
 
 /* ============================================================
@@ -3505,37 +3908,7 @@ function setAdmin(on, quiet){
 function init(){
   /* v1.7 — 예전 버전이 남긴 개인 링크 초안(다른 사람 정보 포함 가능)을 지운다. */
   purgeLegacyDraft();
-  var restored = loadDraft();
-  if(hasPersonalQuery()){
-    clearPerformerData();
-    restored = false;
-  }
-  var personal = applyQuery();
-  fillForm();
   setAdmin(new URLSearchParams(location.search).get("admin") === "1", true);
-  if(personal){
-    var bn = $("#draftBanner");
-    bn.querySelector("span").textContent = (state.name ? state.name + " 님" : "본인") + "의 " +
-      (fmtMonth(state.month) || "") + (hasSchedule() ? " 일정 " + state.items.length + "건" : "") + "을 불러왔어요.";
-    $("#btnDiscard").hidden = true;
-    bn.classList.add("show");
-  }
-  sig.init();
-  if(state.sig && !personal){
-    sig.load(state.sig);
-  }
-  if(restored && !personal){
-    var bnr = $("#draftBanner");
-    bnr.querySelector("span").textContent = "이전에 입력한 공연 조건을 불러왔어요. 연주자 정보는 비워 두었습니다.";
-    bnr.classList.add("show");
-    if(state.signedISO){
-      $("#doneNo").textContent = state.no;
-      $("#doneAt").textContent = fmtDateTime(state.signedISO);
-      $("#doneHash").textContent = (state.hash || "").slice(0, 24) + "…";
-      $("#signedDoc").innerHTML = contractHTML();
-      $("#printRoot").innerHTML = '<div class="print-doc"><div class="contract">' + contractHTML() + "</div></div>";
-    }
-  }
   $("#contractVer").textContent = CONFIG.version;
 
   /* v1.9 — 테스트 모드 배너·완료 안내 */
@@ -3546,6 +3919,7 @@ function init(){
     window.__classiumPayload = function(){ return JSON.parse(canonicalPayload()); };
   }
 
+  sig.init();
   bindInputs();
 
   $("#btnNext").addEventListener("click", function(){
@@ -3606,7 +3980,10 @@ function init(){
   $("#bCopy").addEventListener("click", bCopy);
   $("#bOpen").addEventListener("click", bOpen);
 
-  setStep(state.signedISO ? 4 : (restored ? savedStep : 1), false);
+  /* v3.0 — 본인 확인 게이트를 먼저 연다. 확인 전에는 계약서 화면(#app)을 보여 주지 않는다. */
+  initGate();
+
+  setStep(1, false);
   renderContract();
   sig.updatePlaceholder();
   updateFab();

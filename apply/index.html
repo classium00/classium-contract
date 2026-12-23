@@ -194,6 +194,7 @@ select{
 .vslot .upload-card{padding:16px 14px}
 .vslot .file-card{border:0; padding:0; background:transparent}
 .vslot .progress{margin-top:10px}
+.vslot-foot{display:flex; justify-content:flex-end; margin-top:8px}
 .add-btn{display:inline-flex; align-items:center; justify-content:center; width:100%; height:42px; margin-top:9px; border:1px dashed #b9b9b6; border-radius:5px; background:#fff; color:#141414; font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:-.01em; cursor:pointer}
 .add-btn:disabled{opacity:.45; cursor:default}
 .link-row{display:flex; gap:8px; align-items:center}
@@ -998,7 +999,8 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
             '<label class="upload-btn" for="vin-' + slot.key + '">' + VIDEO_SVG_SM + '영상 선택</label>' +
             '<div class="upload-hint">사진첩 · 파일에서 선택 · 최대 2GB</div>' +
           '</div>' +
-          '<input type="file" id="vin-' + slot.key + '" accept="video/*" class="vh" data-slot="' + slot.key + '">';
+          '<input type="file" id="vin-' + slot.key + '" accept="video/*" class="vh" data-slot="' + slot.key + '">' +
+          (state.videoSlots.length > 1 ? '<div class="vslot-foot"><button type="button" class="mini-btn ghost v-remove" data-slot="' + slot.key + '">삭제</button></div>' : '');
       } else {
         const thumbHtml = slot.thumb ? '<img class="vthumb" alt="영상 미리보기" src="' + slot.thumb + '">' : '<div class="vicon">' + VIDEO_ICON_SVG + '</div>';
         wrap.innerHTML =

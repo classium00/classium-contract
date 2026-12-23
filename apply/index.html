@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>[클래시움] 단기 모집 지원서</title>
+<!-- ==========================================================================
+     클래시움 · 단기 모집 지원서 (CLASSIUM SHORT-TERM RECRUITING APPLICATION)
+     --------------------------------------------------------------------------
+     · 연도 바뀔 때 : 아래 <script> 맨 첫 줄  const DEFAULT_YEAR = 2027;  숫자만 변경
+     · 저장 서버 연결: 아래 <script> 안 CONFIG.endpoint 에 Apps Script 웹 앱(/exec) 주소 입력
+     · 파일 구성   : index.html / classium_logo.png  (같은 폴더)
+     · 공개 주소   : https://classium00.github.io/classium-contract/apply/
+     ========================================================================== -->
+<style>
+:root{
+  --ink:#141414; --ink-2:#3b3b3b; --ink-3:#737373; --ink-4:#a5a5a5;
+  --line:#e3e3e0; --line-2:#cfcfcc; --bg:#eeeeea; --paper:#ffffff; --soft:#f8f8f6;
+  --danger:#b3261e;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  word-break:keep-all; overflow-x:hidden;
+}
+.page{max-width:640px; margin:0 auto; background:var(--paper); min-height:100dvh; box-shadow:0 0 60px rgba(0,0,0,.07); overflow-x:hidden}
+.vh{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ---------- 상단 배너 ---------- */
+.hero{
+  background:#141414; color:#fff; text-align:center;
+  padding:calc(42px + env(safe-area-inset-top)) 24px 34px;
+  position:relative; overflow:hidden;
+}
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,transparent,#3a3a3a 20%,#5a5a5a 50%,#3a3a3a 80%,transparent)}
+.hero-logo{display:block; margin:0 auto; height:26px; width:auto; max-width:74vw; filter:brightness(0) invert(1); opacity:.96}
+.hairline{display:flex; align-items:center; gap:11px; max-width:248px; margin:24px auto 17px}
+.hairline i{flex:1; height:1px; display:block}
+.hairline i:first-child{background:linear-gradient(90deg,transparent,#7a7a7a)}
+.hairline i:last-child{background:linear-gradient(270deg,transparent,#7a7a7a)}
+.hairline b{width:5px; height:5px; background:#cfcfcf; transform:rotate(45deg); display:block; flex:0 0 auto}
+.hero-en{font-size:10.5px; font-weight:600; letter-spacing:.34em; color:#b9b9b9; text-indent:.34em}
+.hero-title{font-family:var(--serif); font-size:25px; font-weight:700; letter-spacing:-.01em; margin:13px 0 0; color:#fff; line-height:1.35}
+.hero-sub{margin:10px 0 0; font-size:11.5px; letter-spacing:.16em; color:#8d8d8d}
+
+/* ---------- 미리보기 안내 띠 ---------- */
+.demo-bar{
+  background:#f5f4ef; border-bottom:1px dashed #b5b3aa; color:#4a483f;
+  font-size:12px; line-height:1.55; padding:10px 20px; display:flex; gap:8px; align-items:flex-start;
+}
+.demo-bar .dot{width:7px; height:7px; border-radius:50%; background:#8a8778; flex:0 0 auto; margin-top:5px}
+
+/* ---------- 안내문 ---------- */
+.intro{padding:22px 24px 20px; border-bottom:1px solid var(--line); background:#fff}
+.intro-main{margin:0; font-size:14px; font-weight:700; color:var(--ink); line-height:1.6; letter-spacing:-.01em}
+.intro-sub{margin:8px 0 0; font-size:12.5px; color:var(--ink-3); line-height:1.65}
+
+/* ---------- 폼 ---------- */
+form{padding:0 22px 36px; margin:0}
+fieldset{border:0; margin:0; padding:0; min-width:0}
+.field{padding:24px 0 22px; border-bottom:1px solid var(--line)}
+.field:last-of-type{border-bottom:0; padding-bottom:10px}
+.f-head{display:flex; align-items:flex-start; gap:10px; margin-bottom:11px}
+.f-num{font-family:var(--serif); font-size:12px; color:var(--ink-4); letter-spacing:.06em; padding-top:4px; min-width:20px; flex:0 0 auto}
+.f-title{font-size:15px; font-weight:700; color:var(--ink); line-height:1.45; letter-spacing:-.01em; flex:1; padding-top:1px}
+.tag{display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 6px; border-radius:2px; vertical-align:2px; margin-left:7px; line-height:1.5}
+.tag.req{background:#141414; color:#fff}
+.tag.opt{background:#fff; color:#6e6e6e; border:1px solid #c4c4c1}
+.helper{font-size:12px; color:var(--ink-3); line-height:1.6; margin:9px 0 0}
+.field-body{padding-left:30px}
+@media (max-width:400px){ .field-body{padding-left:0} }
+
+input[type=text],input[type=tel],input[type=url],select,textarea{
+  width:100%; font-family:var(--sans); font-size:16px; color:var(--ink);
+  border:1px solid var(--line-2); border-radius:5px; background:#fff; height:50px; padding:0 13px;
+  -webkit-appearance:none; appearance:none; margin:0;
+}
+textarea{height:auto; min-height:240px; padding:13px 14px; line-height:1.7; resize:vertical; display:block}
+input::placeholder,textarea::placeholder{color:#adadaa}
+input:focus,select:focus,textarea:focus{outline:none; border-color:#141414; box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+select{
+  padding-right:32px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+.err-msg{display:none; color:var(--danger); font-size:12px; font-weight:600; margin-top:8px; line-height:1.5}
+.field.invalid .err-msg{display:block}
+.field.invalid input[type=text],.field.invalid input[type=tel],.field.invalid input[type=url],.field.invalid textarea,
+.field.invalid .date-display,.field.invalid .upload-card,.field.invalid .check-card,.field.invalid .seg{border-color:var(--danger)}
+
+/* ---------- 01 날짜 ---------- */
+.date-display{
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid var(--line-2); border-radius:5px; background:var(--soft); height:60px; padding:0 15px;
+}
+.date-value{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:.01em; color:var(--ink); font-variant-numeric:tabular-nums}
+.date-value.empty{font-family:var(--sans); font-size:15px; font-weight:500; color:#a8a8a5}
+.date-ico{width:18px; height:18px; opacity:.5; flex:0 0 auto}
+.quick-date{display:flex; align-items:center; gap:8px; margin-top:10px}
+.quick-date .qy{font-size:13.5px; font-weight:700; color:var(--ink-2); white-space:nowrap; padding:0 2px}
+.quick-date select{flex:1; height:44px; font-size:15px}
+.cal{border:1px solid var(--line); border-radius:6px; margin-top:12px; background:#fff; overflow:hidden}
+.cal-head{display:flex; align-items:center; justify-content:space-between; padding:8px 8px; border-bottom:1px solid var(--line); background:var(--soft)}
+.cal-title{font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:.01em}
+.cal-nav{width:38px; height:38px; border:0; background:none; font-size:21px; line-height:1; color:#3b3b3b; cursor:pointer; border-radius:50%; display:grid; place-items:center}
+.cal-nav:disabled{opacity:.2; cursor:default}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); padding:6px 6px 10px}
+.cal-dow{height:30px; display:grid; place-items:center; font-size:11px; font-weight:700; color:#9a9a97; letter-spacing:.02em}
+.cal-dow.sun,.cal-dow.sat{color:#6c6c69}
+.cal-day{height:40px; border:0; background:none; border-radius:50%; font-family:var(--sans); font-size:14px; color:#222; cursor:pointer; font-variant-numeric:tabular-nums; padding:0}
+.cal-day:hover{background:#f0f0ec}
+.cal-day.sel{background:#141414; color:#fff; font-weight:700}
+.cal-day.blank{pointer-events:none; visibility:hidden}
+
+/* ---------- 05 성별 ---------- */
+.seg{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line-2); border-radius:5px; overflow:hidden; background:#fff}
+.seg label{position:relative; height:50px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600; color:#555; cursor:pointer; user-select:none}
+.seg label + label{border-left:1px solid var(--line-2)}
+.seg input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.seg input:checked + span{color:#fff}
+.seg label:has(input:checked){background:#141414}
+.seg label:has(input:checked) span{color:#fff}
+/* :has 미지원 브라우저 대비 */
+.seg label.on{background:#141414; color:#fff}
+
+/* ---------- 07 @ 접두 입력 ---------- */
+.affix{position:relative}
+.affix .at{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; color:#8a8a87; pointer-events:none}
+.affix input{padding-left:32px}
+
+/* ---------- 체크 카드 ---------- */
+.check-card{
+  position:relative; display:flex; align-items:flex-start; gap:12px;
+  border:1px solid var(--line-2); border-radius:6px; padding:15px 14px; background:#fff; cursor:pointer; user-select:none;
+}
+.check-card + .check-card{margin-top:9px}
+.check-card input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.check-card .box{
+  width:21px; height:21px; border:1.5px solid #8f8f8c; border-radius:3px; background:#fff;
+  flex:0 0 auto; margin-top:1px; display:grid; place-items:center; transition:background .12s, border-color .12s;
+}
+.check-card .box svg{width:13px; height:11px; opacity:0}
+.check-card input:checked + .box{background:#141414; border-color:#141414}
+.check-card input:checked + .box svg{opacity:1}
+.check-card input:focus-visible + .box{outline:2px solid #141414; outline-offset:3px}
+.check-text{font-size:14px; line-height:1.55; color:var(--ink); font-weight:500; letter-spacing:-.01em}
+
+/* ---------- 09 · 11 업로드 ---------- */
+.upload-card{border:1px dashed #b9b9b6; border-radius:6px; padding:18px 16px; background:var(--soft); text-align:center}
+.upload-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  height:44px; padding:0 22px; border:1px solid #141414; border-radius:5px;
+  background:#141414; color:#fff; font-size:14px; font-weight:600; letter-spacing:.01em; cursor:pointer;
+}
+.upload-btn svg{width:15px; height:15px}
+.upload-hint{font-size:11.5px; color:#8b8b88; margin-top:10px; line-height:1.5}
+.file-card{
+  display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:6px;
+  background:#fff; padding:12px 12px; text-align:left;
+}
+.thumb{width:76px; height:76px; border-radius:4px; object-fit:cover; background:#eee; flex:0 0 auto; border:1px solid var(--line)}
+.vicon{width:76px; height:76px; border-radius:4px; background:#141414; flex:0 0 auto; display:grid; place-items:center}
+.vicon svg{width:28px; height:28px}
+.file-info{flex:1; min-width:0}
+.file-name{font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.file-meta{font-size:12px; color:var(--ink-3); margin-top:5px; line-height:1.5}
+.file-actions{display:flex; flex-direction:column; gap:6px; flex:0 0 auto}
+.mini-btn{
+  display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 11px;
+  border:1px solid #141414; border-radius:4px; background:#141414; color:#fff; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.mini-btn.ghost{background:#fff; color:#333; border-color:var(--line-2)}
+.progress{margin-top:12px}
+.bar{height:5px; border-radius:3px; background:#e6e6e3; overflow:hidden}
+.bar .fill{height:100%; width:0%; background:#141414; border-radius:3px; transition:width .18s linear}
+.ptext{font-size:12px; color:var(--ink-2); margin-top:7px; font-weight:600; font-variant-numeric:tabular-nums}
+.link-sep{display:flex; align-items:center; gap:10px; margin:18px 0 12px; color:#9b9b98; font-size:11.5px; letter-spacing:.04em}
+.link-sep::before,.link-sep::after{content:""; flex:1; height:1px; background:var(--line)}
+
+/* ---------- 10 프로필 글자수 ---------- */
+.char-row{display:flex; justify-content:space-between; align-items:center; margin-top:7px}
+.char-count{font-size:11.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.char-guide{font-size:11.5px; color:var(--ink-4)}
+
+/* ---------- 12 · 13 안내 박스 ---------- */
+.warn-box{border:1px solid #141414; border-left:4px solid #141414; border-radius:4px; background:var(--soft); padding:15px 16px; margin-bottom:12px}
+.warn-box.soft{border-color:var(--line); border-left:4px solid #b5b5b2; background:#fbfbfa}
+.warn-title{font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px; letter-spacing:-.01em; line-height:1.45}
+.warn-box p{margin:0 0 7px; font-size:12.5px; line-height:1.7; color:#3b3b3b}
+.warn-box p:last-child{margin-bottom:0}
+.warn-box b{font-weight:700; color:var(--ink)}
+
+/* ---------- 제출 ---------- */
+.submit-area{padding-top:26px}
+.submit-note{margin:0 0 14px; font-size:12px; color:var(--ink-3); line-height:1.65; text-align:center}
+.submit-status{margin-bottom:14px}
+.submit-status .ptext{text-align:center}
+.submit-btn{
+  width:100%; height:56px; border:0; border-radius:6px; background:#141414; color:#fff;
+  font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.02em; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:opacity .15s;
+}
+.submit-btn:disabled{opacity:.62; cursor:default}
+.submit-btn:active{opacity:.85}
+.spinner{width:17px; height:17px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.submit-error{display:none; margin:14px 0 0; padding:12px 14px; border:1px solid #e3b5b2; border-radius:5px; background:#fdf5f4; color:var(--danger); font-size:13px; font-weight:600; line-height:1.55; text-align:center}
+.submit-error.show{display:block}
+.foot{padding:24px 24px calc(30px + env(safe-area-inset-bottom)); text-align:center; border-top:1px solid var(--line); background:var(--soft)}
+.foot .brand{font-family:var(--serif); font-size:15px; letter-spacing:.2em; font-weight:700; color:#2a2a2a}
+.foot .sub{font-size:10.5px; color:#9a9a97; letter-spacing:.14em; margin-top:7px}
+
+/* ---------- 완료 화면 ---------- */
+.done{padding:44px 24px calc(48px + env(safe-area-inset-bottom)); text-align:center; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.done-icon{width:62px; height:62px; margin:0 auto 20px; border-radius:50%; background:#141414; display:grid; place-items:center}
+.done-icon svg{width:28px; height:22px}
+.done-eyebrow{font-size:10.5px; letter-spacing:.3em; color:#9a9a97; font-weight:600; text-indent:.3em}
+.done-title{font-family:var(--serif); font-size:24px; font-weight:700; margin:10px 0 0; letter-spacing:-.01em}
+.done-ref{margin:10px 0 0; font-size:12.5px; color:var(--ink-3); letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.done-ref b{color:var(--ink); font-weight:700; letter-spacing:.04em}
+.done-summary{margin:26px 0 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); text-align:left}
+.done-summary .row{display:flex; justify-content:space-between; gap:16px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:13px}
+.done-summary .row:last-child{border-bottom:0}
+.done-summary .k{color:var(--ink-3); flex:0 0 auto}
+.done-summary .v{color:var(--ink); font-weight:600; text-align:right; overflow-wrap:anywhere}
+.done-next{margin-top:26px; border:1px solid #141414; border-radius:6px; padding:19px 18px 18px; text-align:left; background:var(--soft)}
+.done-next-title{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--ink); margin-bottom:11px}
+.done-next ol{margin:0; padding:0; list-style:none; counter-reset:step}
+.done-next li{position:relative; padding-left:26px; font-size:14px; line-height:1.65; color:#2c2c2c; margin-bottom:7px}
+.done-next li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:1px; width:18px; height:18px; border-radius:50%; background:#141414; color:#fff; font-size:10.5px; font-weight:700; display:grid; place-items:center}
+.done-next li b{color:var(--ink); font-weight:700}
+.insta-btn{
+  margin-top:12px; width:100%; height:50px; border:1px solid #141414; border-radius:5px; background:#141414;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:700; text-decoration:none; letter-spacing:.01em;
+}
+.done-note{margin:20px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.6}
+.done-preview{margin:10px 0 0; font-size:12px; color:#6b5a1f; background:#fbf6e3; border:1px dashed #d8c98d; border-radius:4px; padding:8px 10px; line-height:1.5}
+.done-actions{margin-top:18px; display:flex; gap:8px; justify-content:center}
+.done-actions button{height:40px; padding:0 18px; border-radius:4px; border:1px solid var(--line-2); background:#fff; font-family:var(--sans); font-size:13px; font-weight:600; color:#333; cursor:pointer}
+
+[hidden]{display:none !important}
+@media (min-width:641px){
+  .page{margin:28px auto; min-height:auto; border-radius:2px}
+  .hero{padding-top:46px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 상단 배너 -->
+  <header class="hero">
+    <img class="hero-logo" src="classium_logo.png" alt="CLASSIUM">
+    <div class="hairline" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="hero-en">SHORT-TERM RECRUITING APPLICATION</div>
+    <h1 class="hero-title">[클래시움] 단기 모집 지원서</h1>
+    <p class="hero-sub">CLASSIUM OFFICIAL APPLICATION</p>
+  </header>
+
+  <!-- 미리보기(저장 서버 미연결) 안내 띠 -->
+  <div class="demo-bar" id="demoBar" hidden>
+    <span class="dot"></span>
+    <span><b>미리보기 모드</b> — 저장 서버(Apps Script)가 아직 연결되지 않아 입력·달력·사진·영상 화면은 그대로 확인할 수 있지만, 제출 내용은 실제로 저장되지 않습니다.</span>
+  </div>
+
+  <!-- 안내문 -->
+  <section class="intro" id="introBox">
+    <p class="intro-main">클래시움 단기 모집(연주 · 반주 · 강사 · 대타 등) 지원을 위한 공식 접수 페이지입니다.</p>
+    <p class="intro-sub"><span class="tag req" style="margin-left:0">필수</span> 표시는 필수 항목입니다. 모든 항목을 확인하신 후 제출해 주세요.</p>
+  </section>
+
+  <!-- ================= 지원서 폼 ================= -->
+  <form id="applyForm" novalidate autocomplete="on">
+
+    <!-- 01 지원 일정 -->
+    <section class="field" id="f-date">
+      <div class="f-head"><span class="f-num">01</span><div class="f-title">지원 일정<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="date-display" id="dateDisplay">
+          <span class="date-value empty" id="dateValue">날짜를 선택해 주세요</span>
+          <svg class="date-ico" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="1.5"/><path d="M2 7.5h14M6 1.8v3.4M12 1.8v3.4"/></svg>
+        </div>
+        <div class="quick-date">
+          <span class="qy" id="qYear">2027년</span>
+          <select id="selMonth" aria-label="월 선택"></select>
+          <select id="selDay" aria-label="일 선택"></select>
+        </div>
+        <div class="cal" id="cal">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+            <div class="cal-title" id="calTitle">2027년 1월</div>
+            <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="지원 일정 달력"></div>
+        </div>
+        <div class="err-msg" id="err-date">지원 일정을 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 02 지원 공고명 -->
+    <section class="field" id="f-ann">
+      <div class="f-head"><span class="f-num">02</span><div class="f-title">지원 공고명<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="text" id="fAnnouncement" maxlength="120" placeholder="공고명을 입력해 주세요" autocomplete="off">
+        <p class="helper">클래시움 인스타그램에 업로드 된 공고명을 입력하세요.</p>
+        <div class="err-msg" id="err-ann">지원 공고명을 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 03 성함 -->
+    <section class="field" id="f-name">
+      <div class="f-head"><span class="f-num">03</span><div class="f-title">성함<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="text" id="fName" maxlength="40" placeholder="실명을 입력해 주세요" autocomplete="name">
+        <div class="err-msg" id="err-name">성함을 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 04 나이 -->
+    <section class="field" id="f-age">
+      <div class="f-head"><span class="f-num">04</span><div class="f-title">나이<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="text" id="fAge" maxlength="40" placeholder="예: 1995년생 / 만 31세" autocomplete="off">
+        <p class="helper">출생연도와 만 나이를 함께 적어 주세요.</p>
+        <div class="err-msg" id="err-age">나이를 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 05 성별 -->
+    <section class="field" id="f-gender">
+      <div class="f-head"><span class="f-num">05</span><div class="f-title">성별<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="seg" id="genderSeg" role="radiogroup" aria-label="성별">
+          <label><input type="radio" name="gender" value="여성"><span>여성</span></label>
+          <label><input type="radio" name="gender" value="남성"><span>남성</span></label>
+        </div>
+        <div class="err-msg" id="err-gender">성별을 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 06 연락처 -->
+    <section class="field" id="f-phone">
+      <div class="f-head"><span class="f-num">06</span><div class="f-title">연락처<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="tel" id="fPhone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+        <div class="err-msg" id="err-phone">연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</div>
+      </div>
+    </section>
+
+    <!-- 07 인스타그램 아이디 -->
+    <section class="field" id="f-insta">
+      <div class="f-head"><span class="f-num">07</span><div class="f-title">인스타그램 아이디<span class="tag opt">선택</span></div></div>
+      <div class="field-body">
+        <div class="affix">
+          <span class="at">@</span>
+          <input type="text" id="fInsta" maxlength="40" placeholder="인스타그램 아이디" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+        <p class="helper">폼 작성 후 인스타 팔로우, 디엠으로 지원완료 메세지를 보내주세요.</p>
+        <div class="err-msg" id="err-insta">아이디는 영문·숫자·마침표·밑줄만 입력할 수 있습니다.</div>
+      </div>
+    </section>
+
+    <!-- 08 인스타 팔로우 확인 -->
+    <section class="field" id="f-follow">
+      <div class="f-head"><span class="f-num">08</span><div class="f-title">클래시움 인스타그램(@_classium) 팔로우 확인<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <label class="check-card">
+          <input type="checkbox" id="ckFollow">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 클래시움 인스타그램(@_classium)을 팔로우했습니다.</span>
+        </label>
+        <div class="err-msg" id="err-follow">인스타그램 팔로우 확인에 체크해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 09 프로필 사진 -->
+    <section class="field" id="f-photo">
+      <div class="f-head"><span class="f-num">09</span><div class="f-title">프로필 사진<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="upload-card" id="photoEmpty">
+          <label class="upload-btn" for="photoInput">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M8 1.5v8.5M4.6 6.6L8 3.2l3.4 3.4M2 11.3v1.7c0 .8.6 1.5 1.5 1.5h9c.9 0 1.5-.7 1.5-1.5v-1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            사진 선택
+          </label>
+          <div class="upload-hint">아이폰 사진첩 · 카메라 · 파일에서 바로 선택</div>
+        </div>
+        <div class="file-card" id="photoCard" hidden>
+          <img id="photoThumb" class="thumb" alt="프로필 사진 미리보기">
+          <div class="file-info">
+            <div class="file-name" id="photoName"></div>
+            <div class="file-meta" id="photoMeta"></div>
+          </div>
+          <div class="file-actions">
+            <label class="mini-btn" for="photoInput">변경</label>
+            <button type="button" class="mini-btn ghost" id="photoRemove">삭제</button>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" class="vh">
+        <p class="helper">깨끗한 상반신 또는 프로필 사진 1장. HEIC · 6MB 초과 사진은 고화질 JPEG로 자동 최적화됩니다.</p>
+        <div class="err-msg" id="err-photo">프로필 사진을 첨부해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 10 간단한 프로필 -->
+    <section class="field" id="f-profile">
+      <div class="f-head"><span class="f-num">10</span><div class="f-title">간단한 프로필 (학력 · 지원분야 관련 경력)<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <textarea id="fProfile" maxlength="3000" placeholder="학력과 지원 분야 관련 경력을 년도 · 기간 중심으로 작성해 주세요.&#10;&#10;예)&#10;2018.03 – 2022.02  ○○대학교 음악학과 (피아노 전공) 졸업&#10;2022.01 – 현재   ○○○ 합창단 상임반주&#10;2023.05 – 2024.12  ○○홀 정기연주회 반주 다수"></textarea>
+        <div class="char-row">
+          <span class="char-guide">학력 → 경력 순으로 자유롭게 작성해 주세요.</span>
+          <span class="char-count" id="profileCount">0자</span>
+        </div>
+        <div class="err-msg" id="err-profile">간단한 프로필을 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 11 지원 분야 관련 영상 -->
+    <section class="field" id="f-video">
+      <div class="f-head"><span class="f-num">11</span><div class="f-title">지원 분야 관련 영상<span class="tag opt">선택</span></div></div>
+      <div class="field-body">
+        <p class="helper" style="margin-top:0; margin-bottom:11px">합창단 반주는 <b>합창단 반주 영상</b>, 악기 반주는 <b>해당 악기군 반주 영상</b> 등 지원 분야에 맞는 영상을 올려 주세요.</p>
+        <div class="upload-card" id="videoEmpty">
+          <label class="upload-btn" for="videoInput">
+            <svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3.2" width="9.2" height="9.6" rx="1.4"/><path d="M10.7 6.8l3.8-2.1v6.6l-3.8-2.1" stroke-linejoin="round"/></svg>
+            영상 선택
+          </label>
+          <div class="upload-hint">아이폰 사진첩 · 파일에서 선택 · 최대 500MB</div>
+        </div>
+        <div class="file-card" id="videoCard" hidden>
+          <div class="vicon"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="6" width="16" height="16" rx="2"/><path d="M19 12l6-3.5v11L19 16" stroke-linejoin="round"/></svg></div>
+          <div class="file-info">
+            <div class="file-name" id="videoName"></div>
+            <div class="file-meta" id="videoMeta"></div>
+          </div>
+          <div class="file-actions">
+            <label class="mini-btn" for="videoInput">변경</label>
+            <button type="button" class="mini-btn ghost" id="videoRemove">삭제</button>
+          </div>
+        </div>
+        <input type="file" id="videoInput" accept="video/*" class="vh">
+        <div class="progress" id="videoProgress" hidden>
+          <div class="bar"><div class="fill" id="videoFill"></div></div>
+          <div class="ptext" id="videoPtext">영상 업로드 중 (0%)…</div>
+        </div>
+        <div class="link-sep"><span>또는 링크로 제출</span></div>
+        <input type="url" id="fVideoLink" placeholder="https:// (YouTube · Google Drive · iCloud 링크)" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="helper">영상 파일과 링크 중 편한 방법 하나만 제출해 주세요.</p>
+        <div class="err-msg" id="err-video">올바른 영상 링크(https://…)를 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 12 철회 제한 확인 -->
+    <section class="field" id="f-withdraw">
+      <div class="f-head"><span class="f-num">12</span><div class="f-title">선정 후 지원 철회 제한 및 향후 지원 제한 확인<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="warn-box">
+          <div class="warn-title">선정 후 지원 철회 제한 및 향후 지원 제한 안내</div>
+          <p>클래시움은 지원자 한 분 한 분의 일정을 확보하고 무대를 준비하기 때문에, 최종 선정 이후의 지원 철회는 다른 지원자와 공연 운영에 큰 영향을 줍니다.</p>
+          <p>최종 선정 후 <b>특별한 사유 없이 지원을 철회</b>하는 경우가 <b>2회 이상</b> 발생하면, 향후 클래시움의 모든 모집(연주 · 반주 · 강사 · 대타 등)에서 지원이 제한될 수 있습니다.</p>
+          <p>지원 일정과 활동 가능 여부를 충분히 검토하신 후 신중하게 지원해 주시기 바랍니다.</p>
+        </div>
+        <label class="check-card">
+          <input type="checkbox" id="ckWithdraw">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 위 내용을 충분히 숙지하였으며 신중히 지원할 것을 확인·동의합니다.</span>
+        </label>
+        <div class="err-msg" id="err-withdraw">위 내용을 확인하고 동의에 체크해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 13 개인정보 동의 -->
+    <section class="field" id="f-privacy">
+      <div class="f-head"><span class="f-num">13</span><div class="f-title">개인정보 수집·이용 동의<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="warn-box soft">
+          <div class="warn-title">개인정보 수집·이용 안내</div>
+          <p>· 수집 항목: 성함, 나이, 성별, 연락처, 인스타그램 아이디, 프로필 사진, 학력·경력, 지원 영상</p>
+          <p>· 이용 목적: 지원자 검토 · 선정 및 안내 연락</p>
+          <p>· 보유 기간: 선정 절차 종료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
+          <p>· 동의를 거부할 수 있으나, 필수 항목에 동의하지 않을 경우 지원이 제한됩니다.</p>
+        </div>
+        <label class="check-card">
+          <input type="checkbox" id="ckPrivacy">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 개인정보 수집 및 이용에 동의합니다.</span>
+        </label>
+        <div class="err-msg" id="err-privacy">개인정보 수집 및 이용에 동의해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 제출 -->
+    <div class="submit-area">
+      <p class="submit-note">제출 후 <b>클래시움 인스타그램(@_classium) 팔로우</b>와<br>디엠 메세지 <b>“지원완료”</b>까지 보내주셔야 접수가 완료됩니다.</p>
+      <div class="submit-status" id="submitStatus" hidden>
+        <div class="bar"><div class="fill" id="submitFill"></div></div>
+        <div class="ptext" id="submitStatusText"></div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="spinner" id="submitSpinner" hidden></span>
+        <span id="submitBtnText">지원서 제출하기</span>
+      </button>
+      <div class="submit-error" id="submitError" role="alert"></div>
+    </div>
+  </form>
+
+  <!-- ================= 완료 화면 ================= -->
+  <section class="done" id="doneScreen" hidden>
+    <div class="done-icon">
+      <svg viewBox="0 0 28 22" fill="none"><path d="M2.4 11.6l7.2 7.2L25.6 2.8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="done-eyebrow">APPLICATION COMPLETE</div>
+    <h2 class="done-title">지원서가 접수되었습니다</h2>
+    <p class="done-ref">접수번호 <b id="doneRef">—</b></p>
+    <div class="done-summary" id="doneSummary"></div>
+    <div class="done-next">
+      <div class="done-next-title">마지막 단계 · 접수 완료 확인</div>
+      <ol>
+        <li>클래시움 인스타그램 <b>@_classium</b> 팔로우</li>
+        <li>디엠으로 <b>“지원완료”</b> 메세지 보내기</li>
+      </ol>
+      <a class="insta-btn" href="https://www.instagram.com/_classium/" target="_blank" rel="noopener">인스타그램 @_classium 열기</a>
+    </div>
+    <p class="done-note" id="doneNote">제출하신 내용은 클래시움 지원자 관리 시트에 안전하게 저장되었습니다.</p>
+    <p class="done-preview" id="donePreview" hidden>미리보기 모드 — 실제 저장은 진행되지 않았습니다. 저장 서버(Apps Script)를 연결하면 그대로 접수가 시작됩니다.</p>
+    <div class="done-actions" id="donePreviewActions" hidden>
+      <button type="button" id="btnBackToForm">작성 화면으로 돌아가기</button>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="foot" id="pageFoot">
+    <div class="brand">CLASSIUM</div>
+    <div class="sub">@_classium · 클래시움</div>
+  </footer>
+</div>
+
+<noscript>
+  <div style="max-width:640px;margin:0 auto;padding:24px;font-size:14px;text-align:center">이 지원서는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용한 뒤 다시 열어 주세요.</div>
+</noscript>
+
+<script>
+/* ==========================================================================
+   ★ 연도가 바뀌면 아래 숫자 하나만 바꾸면 됩니다 ★
+   (시트 헤더 B1의 '지원 일정 (2027년)' 문구도 함께 바꾸면 깔끔합니다.)
+   ========================================================================== */
+const DEFAULT_YEAR = 2027;
+
+/* 저장 서버 설정 ------------------------------------------------------------
+   endpoint : Apps Script 웹 앱을 배포하면 나오는 /exec 주소를 붙여넣으세요.
+              비어 있으면 미리보기 모드로 동작하며 실제 저장은 되지 않습니다.
+   -------------------------------------------------------------------------- */
+const CONFIG = {
+  endpoint: "",
+  instagram: { handle: "@_classium", url: "https://www.instagram.com/_classium/" },
+  maxVideoBytes: 500 * 1024 * 1024,          // 영상 최대 500MB (Drive 분할 업로드)
+  resumableChunk: 4 * 1024 * 1024,           // 4MB (256KB 배수의 분할 크기)
+  fallbackMaxPhoto: 6 * 1024 * 1024,         // 세션 실패 시 base64 직접 전송 한도
+  fallbackMaxVideo: 10 * 1024 * 1024
+};
+
+(function(){
+  "use strict";
+
+  const $ = (sel) => document.querySelector(sel);
+  const DEMO = !CONFIG.endpoint;
+  const WEEK_KO = ["일","월","화","수","목","금","토"];
+
+  const state = {
+    date: null,                       // {y,m,d}
+    cal: { y: DEFAULT_YEAR, m: 1 },
+    photo: null,                      // {blob, name, previewUrl, originalSize}
+    video: null,                      // {blob, name, duration, size}
+    gender: "",
+    submitting: false,
+    submissionId: null,
+    done: false,
+    dirty: false
+  };
+
+  /* ---------- 유틸 ---------- */
+  const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const daysInMonth = (y, m) => new Date(y, m, 0).getDate();
+  const weekdayKo = (y, m, d) => WEEK_KO[new Date(y, m - 1, d).getDay()];
+  const fmtDate = (o) => o.y + "/" + pad2(o.m) + "/" + pad2(o.d) + " (" + weekdayKo(o.y, o.m, o.d) + ")";
+  const fmtBytes = (b) => {
+    if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+    if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + " MB";
+    if (b >= 1024) return Math.round(b / 1024) + " KB";
+    return b + " B";
+  };
+  const fmtDur = (s) => {
+    if (!s || !isFinite(s)) return "";
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return m + ":" + pad2(sec);
+  };
+  const todayStamp = () => {
+    const d = new Date();
+    return "" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  };
+  const safeName = (s) => String(s || "지원자").replace(/[\\/:*?"<>|\s]/g, "_").slice(0, 24) || "지원자";
+  const randCode = (len) => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "", arr = new Uint8Array(len);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+    for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+    return out;
+  };
+  const makeSid = () => "APP-" + todayStamp() + "-" + randCode(4);
+
+  /* ---------- 달력 ---------- */
+  const calPrev = $("#calPrev"), calNext = $("#calNext"), calTitle = $("#calTitle"),
+        calGrid = $("#calGrid"), selMonth = $("#selMonth"), selDay = $("#selDay"),
+        qYear = $("#qYear"), dateValue = $("#dateValue");
+
+  function initCalendar(){
+    qYear.textContent = DEFAULT_YEAR + "년";
+    selMonth.innerHTML = '<option value="">월</option>' +
+      Array.from({length: 12}, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>').join("");
+    selDay.innerHTML = '<option value="">일</option>' +
+      Array.from({length: 31}, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>').join("");
+    const now = new Date();
+    state.cal = { y: DEFAULT_YEAR, m: (now.getFullYear() === DEFAULT_YEAR ? now.getMonth() + 1 : 1) };
+    renderCalendar();
+  }
+
+  function populateDays(month, keepDay){
+    const dim = month ? daysInMonth(DEFAULT_YEAR, month) : 31;
+    let html = '<option value="">일</option>';
+    for (let i = 1; i <= dim; i++) html += '<option value="' + i + '">' + i + '일</option>';
+    selDay.innerHTML = html;
+    if (keepDay && keepDay <= dim) selDay.value = String(keepDay);
+    else selDay.value = "";
+  }
+
+  function renderCalendar(){
+    const y = state.cal.y, m = state.cal.m;
+    calTitle.textContent = y + "년 " + m + "월";
+    calPrev.disabled = (m <= 1);
+    calNext.disabled = (m >= 12);
+
+    let html = "";
+    WEEK_KO.forEach((w, i) => {
+      html += '<div class="cal-dow' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + w + "</div>";
+    });
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    for (let i = 0; i < firstDow; i++) html += '<div class="cal-day blank"></div>';
+    const dim = daysInMonth(y, m);
+    const today = new Date();
+    for (let d = 1; d <= dim; d++){
+      const sel = state.date && state.date.y === y && state.date.m === m && state.date.d === d;
+      const isToday = today.getFullYear() === y && today.getMonth() + 1 === m && today.getDate() === d;
+      html += '<button type="button" class="cal-day' + (sel ? " sel" : "") + (isToday ? " today" : "") + '" data-d="' + d + '" aria-label="' + y + "년 " + m + "월 " + d + "일 " + weekdayKo(y, m, d) + '요일"' + (sel ? ' aria-pressed="true"' : "") + ">" + d + "</button>";
+    }
+    calGrid.innerHTML = html;
+  }
+
+  function selectDate(y, m, d){
+    state.date = { y: y, m: m, d: d };
+    state.dirty = true;
+    dateValue.textContent = fmtDate(state.date);
+    dateValue.classList.remove("empty");
+    state.cal = { y: y, m: m };
+    selMonth.value = String(m);
+    populateDays(m, d);
+    renderCalendar();
+    clearFieldError("f-date");
+  }
+
+  calPrev.addEventListener("click", () => {
+    if (state.cal.m > 1){ state.cal.m--; renderCalendar(); }
+  });
+  calNext.addEventListener("click", () => {
+    if (state.cal.m < 12){ state.cal.m++; renderCalendar(); }
+  });
+  calGrid.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".cal-day[data-d]");
+    if (!btn) return;
+    selectDate(state.cal.y, state.cal.m, parseInt(btn.dataset.d, 10));
+  });
+  selMonth.addEventListener("change", () => {
+    const m = parseInt(selMonth.value, 10);
+    if (!m) return;
+    state.cal.m = m;
+    const curDay = parseInt(selDay.value, 10) || (state.date ? state.date.d : 0);
+    populateDays(m, curDay);
+    if (state.date){ selectDate(DEFAULT_YEAR, m, Math.min(state.date.d, daysInMonth(DEFAULT_YEAR, m))); }
+    else renderCalendar();
+  });
+  selDay.addEventListener("change", () => {
+    const d = parseInt(selDay.value, 10);
+    if (!d) return;
+    let m = parseInt(selMonth.value, 10);
+    if (!m){ m = state.cal.m; selMonth.value = String(m); populateDays(m, d); }
+    selectDate(DEFAULT_YEAR, m, d);
+  });
+
+  /* ---------- 입력 필드 ---------- */
+  const fAnnouncement = $("#fAnnouncement"), fName = $("#fName"), fAge = $("#fAge"),
+        fPhone = $("#fPhone"), fInsta = $("#fInsta"), fProfile = $("#fProfile"),
+        fVideoLink = $("#fVideoLink"), ckFollow = $("#ckFollow"), ckWithdraw = $("#ckWithdraw"),
+        ckPrivacy = $("#ckPrivacy"), profileCount = $("#profileCount");
+
+  function formatPhone(v){
+    let d = String(v || "").replace(/\D/g, "");
+    if (d.length > 11) d = d.slice(0, 11);
+    if (!d) return "";
+    if (d.startsWith("02")){
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return "02-" + d.slice(2);
+      if (d.length <= 9) return "02-" + d.slice(2, 5) + "-" + d.slice(5);
+      return "02-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  fPhone.addEventListener("input", () => {
+    const pos = fPhone.selectionStart;
+    const before = fPhone.value;
+    const formatted = formatPhone(before);
+    if (formatted !== before){
+      fPhone.value = formatted;
+      // 커서를 끝으로 (휴대폰 자동 하이픈 입력 시 자연스럽게)
+      try { fPhone.setSelectionRange(formatted.length, formatted.length); } catch(e){}
+    }
+    state.dirty = true;
+    clearFieldError("f-phone");
+  });
+
+  fProfile.addEventListener("input", () => {
+    profileCount.textContent = fProfile.value.length + "자";
+    state.dirty = true;
+    clearFieldError("f-profile");
+  });
+
+  // 성별 segmented
+  document.querySelectorAll('#genderSeg input[name="gender"]').forEach((r) => {
+    r.addEventListener("change", () => {
+      state.gender = r.value;
+      document.querySelectorAll("#genderSeg label").forEach((lb) => lb.classList.toggle("on", lb.querySelector("input").checked));
+      clearFieldError("f-gender");
+    });
+  });
+
+  // 인스타 아이디 정리
+  fInsta.addEventListener("input", () => {
+    let v = fInsta.value.replace(/^@+/, "").replace(/\s/g, "");
+    if (v !== fInsta.value) fInsta.value = v;
+  });
+
+  [fAnnouncement, fName, fAge, fInsta, fVideoLink].forEach((el) => {
+    el.addEventListener("input", () => { state.dirty = true; el.closest(".field").classList.remove("invalid"); });
+  });
+  [ckFollow, ckWithdraw, ckPrivacy].forEach((el) => {
+    el.addEventListener("change", () => { state.dirty = true; clearFieldError(el.closest(".field").id); });
+  });
+  fVideoLink.addEventListener("input", () => clearFieldError("f-video"));
+
+  /* ---------- 사진 준비 (HEIC · 대용량 → 고화질 JPEG) ---------- */
+  function loadBitmap(file){
+    return new Promise((resolve, reject) => {
+      if (window.createImageBitmap){
+        createImageBitmap(file, { imageOrientation: "from-image" }).then(resolve).catch(() => {
+          loadWithImg(file).then(resolve).catch(reject);
+        });
+      } else {
+        loadWithImg(file).then(resolve).catch(reject);
+      }
+    });
+  }
+  function loadWithImg(file){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이미지를 읽지 못했습니다.")); };
+      img.src = url;
+    });
+  }
+
+  async function preparePhoto(file){
+    const name0 = file.name || "photo.jpg";
+    const isHeic = /heic|heif/i.test(file.type || "") || /\.(heic|heif)$/i.test(name0);
+    const needWork = isHeic || file.size > 6 * 1024 * 1024;
+    if (!needWork) return { blob: file, name: name0 };
+    try {
+      const bmp = await loadBitmap(file);
+      const w0 = bmp.width, h0 = bmp.height;
+      const max = 2400;
+      const scale = Math.min(1, max / Math.max(w0, h0));
+      const cw = Math.max(1, Math.round(w0 * scale)), ch = Math.max(1, Math.round(h0 * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = cw; canvas.height = ch;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(bmp, 0, 0, cw, ch);
+      if (bmp.close) bmp.close();
+      const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.86));
+      if (!blob) return { blob: file, name: name0 };
+      const newName = name0.replace(/\.[A-Za-z0-9]+$/, "") + ".jpg";
+      return { blob: blob, name: newName };
+    } catch (err){
+      return { blob: file, name: name0 };
+    }
+  }
+
+  /* ---------- 파일 선택 UI ---------- */
+  const photoInput = $("#photoInput"), photoEmpty = $("#photoEmpty"), photoCard = $("#photoCard"),
+        photoThumb = $("#photoThumb"), photoName = $("#photoName"), photoMeta = $("#photoMeta"),
+        photoRemove = $("#photoRemove");
+  const videoInput = $("#videoInput"), videoEmpty = $("#videoEmpty"), videoCard = $("#videoCard"),
+        videoName = $("#videoName"), videoMeta = $("#videoMeta"), videoRemove = $("#videoRemove"),
+        videoProgress = $("#videoProgress"), videoFill = $("#videoFill"), videoPtext = $("#videoPtext");
+
+  photoInput.addEventListener("change", async () => {
+    const f = photoInput.files && photoInput.files[0];
+    photoInput.value = "";
+    if (!f) return;
+    if (!/^image\//i.test(f.type || "") && !/\.(jpe?g|png|heic|heif|webp|gif|bmp)$/i.test(f.name || "")){
+      showFieldError("f-photo", "이미지 파일(JPG · PNG · HEIC 등)만 첨부할 수 있습니다.");
+      return;
+    }
+    try {
+      const prepared = await preparePhoto(f);
+      if (state.photo && state.photo.previewUrl) URL.revokeObjectURL(state.photo.previewUrl);
+      state.photo = {
+        blob: prepared.blob,
+        name: prepared.name,
+        previewUrl: URL.createObjectURL(prepared.blob),
+        originalSize: f.size
+      };
+      state.dirty = true;
+      photoThumb.src = state.photo.previewUrl;
+      photoName.textContent = prepared.name;
+      photoMeta.textContent = fmtBytes(prepared.blob.size) +
+        (prepared.blob.size !== f.size && f.size > prepared.blob.size ? " · 원본 " + fmtBytes(f.size) + " 자동 최적화" : "");
+      photoEmpty.hidden = true;
+      photoCard.hidden = false;
+      clearFieldError("f-photo");
+    } catch (err){
+      showFieldError("f-photo", "사진을 불러오지 못했습니다. 다른 사진으로 다시 시도해 주세요.");
+    }
+  });
+
+  photoRemove.addEventListener("click", () => {
+    if (state.photo && state.photo.previewUrl) URL.revokeObjectURL(state.photo.previewUrl);
+    state.photo = null;
+    photoThumb.removeAttribute("src");
+    photoEmpty.hidden = false;
+    photoCard.hidden = true;
+  });
+
+  function probeVideoDuration(file){
+    return new Promise((resolve) => {
+      let done = false;
+      const v = document.createElement("video");
+      const url = URL.createObjectURL(file);
+      const finish = (val) => { if (done) return; done = true; try { URL.revokeObjectURL(url); } catch(e){} resolve(val); };
+      v.preload = "metadata";
+      v.muted = true;
+      v.onloadedmetadata = () => finish(v.duration);
+      v.onerror = () => finish(0);
+      setTimeout(() => finish(0), 4000);
+      v.src = url;
+    });
+  }
+
+  videoInput.addEventListener("change", async () => {
+    const f = videoInput.files && videoInput.files[0];
+    videoInput.value = "";
+    if (!f) return;
+    if (!/^video\//i.test(f.type || "") && !/\.(mp4|mov|m4v|webm|3gp|mkv|avi)$/i.test(f.name || "")){
+      showFieldError("f-video", "동영상 파일(MP4 · MOV 등)만 첨부할 수 있습니다.");
+      return;
+    }
+    if (f.size > CONFIG.maxVideoBytes){
+      showFieldError("f-video", "영상은 최대 500MB까지 업로드할 수 있습니다. 더 큰 영상은 링크로 제출해 주세요.");
+      return;
+    }
+    const dur = await probeVideoDuration(f);
+    state.video = { blob: f, name: f.name || "video.mp4", duration: dur, size: f.size };
+    state.dirty = true;
+    videoName.textContent = state.video.name;
+    videoMeta.textContent = fmtBytes(f.size) + (dur ? " · " + fmtDur(dur) : "");
+    videoEmpty.hidden = true;
+    videoCard.hidden = false;
+    videoProgress.hidden = true;
+    clearFieldError("f-video");
+  });
+
+  videoRemove.addEventListener("click", () => {
+    state.video = null;
+    videoEmpty.hidden = false;
+    videoCard.hidden = true;
+    videoProgress.hidden = true;
+    videoFill.style.width = "0%";
+  });
+
+  /* ---------- 오류 표시 ---------- */
+  function showFieldError(fieldId, msg){
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    const err = field.querySelector(".err-msg");
+    if (err && msg) err.textContent = msg;
+    field.classList.add("invalid");
+  }
+  function clearFieldError(fieldId){
+    const field = document.getElementById(fieldId);
+    if (field) field.classList.remove("invalid");
+  }
+  function clearAllErrors(){
+    document.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+  }
+
+  /* ---------- 검증 ---------- */
+  function validateForm(){
+    const bad = [];
+    if (!state.date) bad.push(["f-date", "지원 일정을 선택해 주세요."]);
+    if (!fAnnouncement.value.trim()) bad.push(["f-ann", "지원 공고명을 입력해 주세요."]);
+    if (!fName.value.trim()) bad.push(["f-name", "성함을 입력해 주세요."]);
+    if (!fAge.value.trim()) bad.push(["f-age", "나이를 입력해 주세요."]);
+    if (!state.gender) bad.push(["f-gender", "성별을 선택해 주세요."]);
+    const digits = fPhone.value.replace(/\D/g, "");
+    if (!/^0\d{8,10}$/.test(digits)) bad.push(["f-phone", "연락처를 정확히 입력해 주세요. (예: 010-1234-5678)"]);
+    const insta = fInsta.value.trim();
+    if (insta && !/^[A-Za-z0-9._]{1,30}$/.test(insta)) bad.push(["f-insta", "아이디는 영문·숫자·마침표·밑줄만 입력할 수 있습니다."]);
+    if (!ckFollow.checked) bad.push(["f-follow", "인스타그램 팔로우 확인에 체크해 주세요."]);
+    if (!state.photo) bad.push(["f-photo", "프로필 사진을 첨부해 주세요."]);
+    if (!fProfile.value.trim()) bad.push(["f-profile", "간단한 프로필을 입력해 주세요."]);
+    const link = fVideoLink.value.trim();
+    if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) bad.push(["f-video", "올바른 영상 링크(https://…)를 입력해 주세요."]);
+    if (!ckWithdraw.checked) bad.push(["f-withdraw", "위 내용을 확인하고 동의에 체크해 주세요."]);
+    if (!ckPrivacy.checked) bad.push(["f-privacy", "개인정보 수집 및 이용에 동의해 주세요."]);
+    return bad;
+  }
+
+  /* ---------- 서버 통신 (JSONP + no-cors POST) ---------- */
+  function endpointUrl(){
+    return CONFIG.endpoint + (CONFIG.endpoint.indexOf("?") >= 0 ? "&" : "?");
+  }
+
+  function jsonp(params, timeoutMs){
+    return new Promise((resolve, reject) => {
+      if (!CONFIG.endpoint) { reject(new Error("저장 서버가 연결되지 않았습니다.")); return; }
+      const cb = "__clx_cb_" + Math.random().toString(36).slice(2, 11);
+      const script = document.createElement("script");
+      let settled = false;
+      const timer = setTimeout(() => { finish(); reject(new Error("서버 응답 시간 초과")); }, timeoutMs || 20000);
+      function finish(){
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cb] = function(data){ finish(); resolve(data); };
+      script.onerror = function(){ finish(); reject(new Error("서버에 연결하지 못했습니다.")); };
+      const qs = Object.keys(params).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+      script.src = endpointUrl() + "callback=" + cb + "&" + qs + "&_=" + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  async function postNoCors(payload){
+    await fetch(CONFIG.endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  /* ---------- Drive 분할 업로드 ---------- */
+  function putResumable(uploadUrl, blob, onProgress){
+    return new Promise((resolve, reject) => {
+      const total = blob.size;
+      const CHUNK = CONFIG.resumableChunk;
+      let offset = 0;
+      let finished = false;
+
+      function sendNext(){
+        if (finished) return;
+        if (offset >= total){ reject(new Error("업로드 상태가 올바르지 않습니다.")); return; }
+        const end = Math.min(offset + CHUNK, total);
+        const chunk = blob.slice(offset, end);
+        const xhr = new XMLHttpRequest();
+        xhr.open("PUT", uploadUrl, true);
+        xhr.setRequestHeader("Content-Range", "bytes " + offset + "-" + (end - 1) + "/" + total);
+        xhr.timeout = 15 * 60 * 1000;
+        xhr.upload.onprogress = function(ev){
+          if (ev.lengthComputable && onProgress){
+            const done = offset + ev.loaded;
+            onProgress(Math.min(100, (done / total) * 100));
+          }
+        };
+        xhr.onload = function(){
+          const st = xhr.status;
+          if (st === 200 || st === 201){
+            finished = true;
+            if (onProgress) onProgress(100);
+            let meta = {};
+            try { meta = JSON.parse(xhr.responseText || "{}"); } catch(e){}
+            if (!meta.id){ reject(new Error("업로드 응답에 파일 정보가 없습니다.")); return; }
+            resolve(meta);
+            return;
+          }
+          if (st === 308){
+            offset = end;
+            if (onProgress) onProgress(Math.min(100, (offset / total) * 100));
+            setTimeout(sendNext, 0);
+            return;
+          }
+          finished = true;
+          reject(new Error("업로드 실패 (" + st + ")"));
+        };
+        xhr.onerror = function(){ if (!finished){ finished = true; reject(new Error("네트워크 오류로 업로드하지 못했습니다.")); } };
+        xhr.ontimeout = function(){ if (!finished){ finished = true; reject(new Error("업로드 시간이 초과되었습니다.")); } };
+        xhr.send(chunk);
+      }
+      sendNext();
+    });
+  }
+
+  function blobToBase64(blob, onProgress){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onprogress = function(ev){ if (ev.lengthComputable && onProgress) onProgress((ev.loaded / ev.total) * 100); };
+      reader.onload = function(){
+        const s = String(reader.result || "");
+        const i = s.indexOf(",");
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      reader.onerror = function(){ reject(new Error("파일을 읽지 못했습니다.")); };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function simulateProgress(onProgress, totalBytes){
+    const steps = 14;
+    for (let i = 1; i <= steps; i++){
+      await sleep(totalBytes > 20 * 1024 * 1024 ? 90 : 55);
+      if (onProgress) onProgress((i / steps) * 100);
+    }
+  }
+
+  /* 파일 1개 업로드: Drive 분할 업로드 → 실패 시 (미리보기=시뮬레이션 / 실제=base64 대체) */
+  async function uploadFile(blob, kind, remoteName, onProgress){
+    if (CONFIG.endpoint){
+      try {
+        const session = await jsonp({
+          action: "createUploadSession",
+          kind: kind,
+          name: remoteName,
+          mime: blob.type || (kind === "photo" ? "image/jpeg" : "video/mp4"),
+          size: blob.size,
+          origin: location.origin
+        }, 25000);
+        if (!session || !session.ok || !session.uploadUrl){
+          throw new Error((session && session.error) || "업로드 세션을 만들지 못했습니다.");
+        }
+        if (onProgress) onProgress(0);
+        const meta = await putResumable(session.uploadUrl, blob, onProgress);
+        return { mode: "drive", driveId: meta.id, name: meta.name || remoteName, link: meta.webViewLink || "" };
+      } catch (err){
+        // 분할 업로드 실패 → 작은 파일은 base64 직접 전송으로 대체
+        const limit = kind === "photo" ? CONFIG.fallbackMaxPhoto : CONFIG.fallbackMaxVideo;
+        if (blob.size > limit) throw err;
+        if (onProgress) onProgress(0);
+        const b64 = await blobToBase64(blob, onProgress);
+        return { mode: "base64", base64: b64, mime: blob.type || (kind === "photo" ? "image/jpeg" : "video/mp4"), name: remoteName };
+      }
+    }
+    // 미리보기 모드 — 진행 표시만 시뮬레이션
+    await simulateProgress(onProgress, blob.size);
+    return { mode: "demo", name: remoteName };
+  }
+
+  /* ---------- 제출 상태 UI ---------- */
+  const submitStatus = $("#submitStatus"), submitFill = $("#submitFill"), submitStatusText = $("#submitStatusText"),
+        submitBtn = $("#submitBtn"), submitSpinner = $("#submitSpinner"), submitBtnText = $("#submitBtnText"),
+        submitError = $("#submitError");
+
+  function updateStatus(text, pct){
+    submitStatus.hidden = false;
+    submitStatusText.textContent = text;
+    if (typeof pct === "number") submitFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+  function setSubmittingUI(on){
+    submitBtn.disabled = on;
+    submitSpinner.hidden = !on;
+    submitBtnText.textContent = on ? "제출 중…" : "지원서 제출하기";
+    if (!on){ submitStatus.hidden = true; submitFill.style.width = "0%"; }
+  }
+  function showSubmitError(msg){
+    submitError.textContent = msg;
+    submitError.classList.add("show");
+    try { submitError.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+  }
+
+  /* ---------- 최종 제출 ---------- */
+  function buildPayload(sid, photoRes, videoRes){
+    const p = {
+      action: "finalizeSubmission",
+      submissionId: sid,
+      schedule: fmtDate(state.date),
+      announcement: fAnnouncement.value.trim(),
+      name: fName.value.trim(),
+      age: fAge.value.trim(),
+      gender: state.gender,
+      phone: formatPhone(fPhone.value),
+      instagram: fInsta.value.trim() ? "@" + fInsta.value.trim() : "",
+      followConfirm: true,
+      profile: fProfile.value.trim(),
+      videoLink: fVideoLink.value.trim(),
+      withdrawalAgree: true,
+      privacyAgree: true
+    };
+    if (photoRes.mode === "drive") p.photo = { driveId: photoRes.driveId, name: photoRes.name };
+    else if (photoRes.mode === "base64") p.photo = { base64: photoRes.base64, mime: photoRes.mime, name: photoRes.name };
+    if (videoRes){
+      if (videoRes.mode === "drive") p.video = { driveId: videoRes.driveId, name: videoRes.name };
+      else if (videoRes.mode === "base64") p.video = { base64: videoRes.base64, mime: videoRes.mime, name: videoRes.name };
+    }
+    return p;
+  }
+
+  async function waitForSaved(sid){
+    // no-cors POST 는 응답을 읽을 수 없으므로, JSONP 로 '지원자 관리' 시트에 행이 생겼는지 확인한다.
+    let lastErr = null;
+    const delays = [1200, 1800, 2400, 2600, 3000, 3000, 3500, 3500, 4000, 4000, 4500, 5000];
+    for (let i = 0; i < delays.length; i++){
+      await sleep(delays[i]);
+      try {
+        const v = await jsonp({ action: "verifySubmission", submissionId: sid }, 15000);
+        if (v && v.ok && v.found) return { ok: true, warning: v.warning || null };
+        if (v && v.error) lastErr = v.error;
+      } catch (err){
+        lastErr = lastErr || "서버 응답을 받지 못했습니다.";
+      }
+    }
+    throw new Error(lastErr || "저장 확인에 실패했습니다. 잠시 후 다시 제출해 주세요. (같은 접수번호로 중복 저장되지 않습니다)");
+  }
+
+  function remoteFileName(prefix, originalName){
+    const extMatch = /\.([A-Za-z0-9]{2,5})$/.exec(originalName || "");
+    const ext = extMatch ? "." + extMatch[1].toLowerCase() : "";
+    return prefix + "_" + safeName(fName.value.trim()) + "_" + todayStamp() + "_" + randCode(3) + ext;
+  }
+
+  async function handleSubmit(ev){
+    ev.preventDefault();
+    if (state.submitting) return;
+    submitError.classList.remove("show");
+    clearAllErrors();
+    const bad = validateForm();
+    if (bad.length){
+      bad.forEach((b) => showFieldError(b[0], b[1]));
+      const first = document.getElementById(bad[0][0]);
+      if (first){
+        try { first.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+        const f = first.querySelector("input,textarea,select,button");
+        if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch(e){} }
+      }
+      return;
+    }
+
+    state.submitting = true;
+    setSubmittingUI(true);
+    if (!state.submissionId) state.submissionId = makeSid();
+    const sid = state.submissionId;
+
+    try {
+      // 1) 프로필 사진
+      updateStatus("사진 업로드 중…", 0);
+      const photoRes = await uploadFile(state.photo.blob, "photo", remoteFileName("프로필", state.photo.name), (p) => updateStatus("사진 업로드 중…", p));
+
+      // 2) 영상 (선택)
+      let videoRes = null;
+      if (state.video){
+        updateStatus("영상 업로드 중 (0%)…", 0);
+        videoProgress.hidden = false;
+        videoFill.style.width = "0%";
+        videoPtext.textContent = "영상 업로드 중 (0%)…";
+        try {
+          videoRes = await uploadFile(state.video.blob, "video", remoteFileName("영상", state.video.name), (p) => {
+            const pct = Math.round(p);
+            updateStatus("영상 업로드 중 (" + pct + "%)…", p);
+            videoFill.style.width = p + "%";
+            videoPtext.textContent = "영상 업로드 중 (" + pct + "%)…";
+          });
+          videoPtext.textContent = "영상 업로드 완료";
+        } catch (vErr){
+          videoProgress.hidden = true;
+          throw new Error("영상 업로드에 실패했습니다. 잠시 후 다시 시도하시거나, 영상 파일을 삭제하고 링크로 대신 제출해 주세요.");
+        }
+      }
+
+      // 3) 지원서 저장
+      if (DEMO){
+        updateStatus("지원서 저장 중…", 100);
+        await sleep(700);
+        showDone({ sid: sid, preview: true });
+        return;
+      }
+      updateStatus("지원서 저장 중…", 100);
+      const payload = buildPayload(sid, photoRes, videoRes);
+      await postNoCors(payload);
+      updateStatus("지원서 저장 확인 중…", 100);
+      const saved = await waitForSaved(sid);
+      showDone({ sid: sid, preview: false, warning: saved.warning });
+    } catch (err){
+      console.error(err);
+      showSubmitError((err && err.message) || "제출 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      state.submitting = false;
+      setSubmittingUI(false);
+    }
+  }
+
+  $("#applyForm").addEventListener("submit", handleSubmit);
+
+  /* ---------- 완료 화면 ---------- */
+  const doneScreen = $("#doneScreen"), doneRef = $("#doneRef"), doneSummary = $("#doneSummary"),
+        donePreview = $("#donePreview"), donePreviewActions = $("#donePreviewActions"),
+        doneNote = $("#doneNote"), introBox = $("#introBox"), applyForm = $("#applyForm"),
+        pageFoot = $("#pageFoot"), doneBar = $("#demoBar");
+
+  function showDone(info){
+    state.done = true;
+    doneRef.textContent = info.sid;
+    const rows = [
+      ["성함", fName.value.trim()],
+      ["지원 일정", state.date ? fmtDate(state.date) : ""],
+      ["지원 공고명", fAnnouncement.value.trim()],
+      ["연락처", formatPhone(fPhone.value)]
+    ];
+    doneSummary.innerHTML = rows.map((r) => '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>').join("");
+    donePreview.hidden = !info.preview;
+    donePreviewActions.hidden = !info.preview;
+    doneNote.textContent = info.preview ? "" : "제출하신 내용은 클래시움 지원자 관리 시트에 안전하게 저장되었습니다.";
+    doneNote.hidden = !!info.preview;
+    if (info.warning){
+      doneNote.hidden = false;
+      doneNote.textContent = "참고: " + info.warning;
+    }
+    introBox.hidden = true;
+    applyForm.hidden = true;
+    pageFoot.hidden = true;
+    if (doneBar) doneBar.hidden = true;
+    doneScreen.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function escapeHtml(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  $("#btnBackToForm").addEventListener("click", () => {
+    doneScreen.hidden = true;
+    introBox.hidden = false;
+    applyForm.hidden = false;
+    pageFoot.hidden = false;
+    if (DEMO && doneBar) doneBar.hidden = false;
+    state.done = false;
+    state.submissionId = null;
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- 초기화 ---------- */
+  if (DEMO) $("#demoBar").hidden = false;
+  initCalendar();
+  populateDays(null, null);
+  profileCount.textContent = "0자";
+
+  // 작성 중 이탈 경고 (제출 전 데이터 보호)
+  window.addEventListener("beforeunload", (ev) => {
+    if (!state.done && state.dirty && !DEMO){
+      ev.preventDefault();
+      ev.returnValue = "";
+      return "";
+    }
+  });
+
+  // ?test 결과 표시용 (관리자용 아님) — 아무 것도 하지 않음
+})();
+</script>
+</body>
+</html>

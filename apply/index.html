@@ -266,6 +266,7 @@ select{
 .done-next li{position:relative; padding-left:26px; font-size:14px; line-height:1.65; color:#2c2c2c; margin-bottom:7px}
 .done-next li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:1px; width:18px; height:18px; border-radius:50%; background:#141414; color:#fff; font-size:10.5px; font-weight:700; display:grid; place-items:center}
 .done-next li b{color:var(--ink); font-weight:700}
+.done-instruction{margin:0; font-size:14px; line-height:1.65; color:#2c2c2c; font-weight:600}
 .insta-btn{
   margin-top:12px; width:100%; height:50px; border:1px solid #141414; border-radius:5px; background:#141414;
   display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; font-weight:700; text-decoration:none; letter-spacing:.01em;
@@ -402,7 +403,7 @@ select{
           <span class="at">@</span>
           <input type="text" id="fInsta" maxlength="40" placeholder="인스타그램 아이디" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         </div>
-        <p class="helper">폼 작성 후 인스타 팔로우, 디엠으로 지원완료 메세지를 보내주세요. (인스타그램이 없으신 분은 <span class="js-sms">010-4566-9304</span>로 지원 날짜 / 공고명 / 성함과 함께 '지원완료' 문자를 보내 주세요.)</p>
+        <p class="helper">폼 작성 후 인스타 팔로우, 디엠으로 지원완료 메세지를 보내주세요. (인스타그램이 없으신 분은 문자로 지원완료 메세지를 보내 주세요.)</p>
         <div class="err-msg" id="err-insta">아이디는 영문·숫자·마침표·밑줄만 입력할 수 있습니다.</div>
       </div>
     </section>
@@ -411,19 +412,12 @@ select{
     <section class="field" id="f-follow">
       <div class="f-head"><span class="f-num">09</span><div class="f-title">클래시움 인스타그램(<span class="js-insta-handle">@_classium</span>) 팔로우 확인<span class="tag req">필수</span></div></div>
       <div class="field-body">
-        <div class="choice-group" role="radiogroup" aria-label="클래시움 인스타그램(@_classium) 팔로우 확인">
-          <label class="check-card radio">
-            <input type="radio" name="followOpt" id="followA" value="A">
-            <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="check-text">네, 클래시움 인스타그램(<span class="js-insta-handle">@_classium</span>)을 팔로우했습니다.</span>
-          </label>
-          <label class="check-card radio">
-            <input type="radio" name="followOpt" id="followB" value="B">
-            <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="check-text">인스타그램 계정이 없습니다. (<span class="js-sms">010-4566-9304</span>로 지원완료 문자 발송)</span>
-          </label>
-        </div>
-        <div class="err-msg" id="err-follow">인스타그램 팔로우 확인 또는 인스타그램 없음 중 하나를 선택해 주세요.</div>
+        <label class="check-card">
+          <input type="checkbox" id="ckFollow">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 클래시움 인스타그램(<span class="js-insta-handle">@_classium</span>)을 팔로우했습니다.</span>
+        </label>
+        <div class="err-msg" id="err-follow">클래시움 인스타그램(@_classium) 팔로우 확인에 체크해 주세요.</div>
       </div>
     </section>
 
@@ -502,6 +496,7 @@ select{
           <p>클래시움은 지원자 한 분 한 분의 일정을 확보하고 무대를 준비하기 때문에, 최종 선정 이후의 지원 철회는 다른 지원자와 공연 운영에 큰 영향을 줍니다.</p>
           <p>최종 선정 후 <b>특별한 사유 없이 지원을 철회</b>하는 경우가 <b>2회 이상</b> 발생하면, 향후 클래시움의 모든 모집(연주 · 반주 · 강사 · 대타 등)에서 지원이 제한될 수 있습니다.</p>
           <p>지원 일정과 활동 가능 여부를 충분히 검토하신 후 신중하게 지원해 주시기 바랍니다.</p>
+          <p>※ 악보 등 업무에 필요한 자료의 제공 시기와 페이 지급 일정은 거래처 및 내규에 따르며, 공고마다 상이할 수 있습니다.</p>
         </div>
         <label class="check-card">
           <input type="checkbox" id="ckWithdraw">
@@ -534,7 +529,7 @@ select{
 
     <!-- 제출 -->
     <div class="submit-area">
-      <p class="submit-note">제출 후 <b>클래시움 인스타그램(<span class="js-insta-handle">@_classium</span>) 팔로우</b>와<br>디엠 메세지 <b>“지원완료”</b>를 보내주셔야 접수가 완료됩니다.<br>인스타그램이 없으신 분은 <b class="js-sms">010-4566-9304</b>로 지원 날짜 · 공고명 · 성함과 함께 <b>“지원완료”</b> 문자를 보내 주세요.</p>
+      <p class="submit-note">제출 후 <b>클래시움 인스타그램(<span class="js-insta-handle">@_classium</span>) 팔로우</b>와<br><b>“지원완료”</b> 메세지를 디엠 또는 문자로 보내주셔야 접수가 완료됩니다.</p>
       <div class="msg-card" id="msgPreview" hidden>
         <div class="msg-card-title">제출 후 보낼 지원완료 메세지</div>
         <pre class="msg-text" id="msgPreviewText"></pre>
@@ -543,7 +538,7 @@ select{
           <a class="msg-btn msg-insta" href="https://www.instagram.com/_classium/" target="_blank" rel="noopener">인스타 DM 보내기</a>
           <a class="msg-btn msg-sms" href="sms:01045669304">문자로 보내기</a>
         </div>
-        <p class="msg-note">제출 후 이 문구를 복사해 인스타그램 디엠 또는 문자로 보내 주세요.</p>
+        <p class="msg-note">제출 후 이 문구를 복사해 디엠 또는 문자로 지원완료 메세지를 보내 주세요.</p>
       </div>
       <div class="submit-status" id="submitStatus" hidden>
         <div class="bar"><div class="fill" id="submitFill"></div></div>
@@ -568,10 +563,7 @@ select{
     <div class="done-summary" id="doneSummary"></div>
     <div class="done-next">
       <div class="done-next-title" id="doneNextTitle">마지막 단계 · 접수 완료 확인</div>
-      <ol id="doneSteps">
-        <li>클래시움 인스타그램 <b>@_classium</b> 팔로우</li>
-        <li>디엠으로 <b>“지원완료”</b> 메세지 보내기</li>
-      </ol>
+      <p class="done-instruction" id="doneSteps">디엠 또는 문자로 지원완료 메세지를 보내 주세요.</p>
       <div class="msg-card" id="doneMsgCard" style="margin:14px 0 0">
         <div class="msg-card-title">지원완료 메세지</div>
         <pre class="msg-text" id="doneMsgText"></pre>
@@ -617,7 +609,7 @@ const VIDEO_MAX_MB     = 2048;                          // 영상 파일당 최�
               비어 있으면 미리보기 모드로 동작하며 실제 저장은 되지 않습니다.
    -------------------------------------------------------------------------- */
 const CONFIG = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbw6tbgMA9IvUnf8gGHDdfhBY-znKdJf4lr3ZodfpItiOcuJ3skpy2kQwiOjIQL6a4IlpQ/exec",
   instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL },
   smsPhone: SMS_PHONE,
   maxPhotoBytes: PHOTO_MAX_MB * 1024 * 1024,
@@ -779,7 +771,7 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
   const fAnnouncement = $("#fAnnouncement"), fName = $("#fName"), fAge = $("#fAge"),
         fPhone = $("#fPhone"), fRegion = $("#fRegion"), fInsta = $("#fInsta"),
         fProfile = $("#fProfile"), fMessage = $("#fMessage"),
-        ckWithdraw = $("#ckWithdraw"), ckPrivacy = $("#ckPrivacy"), profileCount = $("#profileCount");
+        ckWithdraw = $("#ckWithdraw"), ckPrivacy = $("#ckPrivacy"), ckFollow = $("#ckFollow"), profileCount = $("#profileCount");
 
   function formatPhone(v){
     let d = String(v || "").replace(/\D/g, "");
@@ -839,13 +831,10 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
   [ckWithdraw, ckPrivacy].forEach((el) => {
     el.addEventListener("change", () => { state.dirty = true; clearFieldError(el.closest(".field").id); });
   });
-  document.querySelectorAll('input[name="followOpt"]').forEach((r) => {
-    r.addEventListener("change", () => {
-      if (!r.checked) return;
-      state.followStatus = r.value;
-      state.dirty = true;
-      clearFieldError("f-follow");
-    });
+  ckFollow.addEventListener("change", () => {
+    state.followStatus = ckFollow.checked ? "A" : "";
+    state.dirty = true;
+    clearFieldError("f-follow");
   });
 
   /* ---------- 사진 준비 (HEIC · 대용량 → 고화질 JPEG) ---------- */
@@ -1159,7 +1148,7 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
     if (!fRegion.value.trim()) bad.push(["f-region", "거주 지역을 입력해 주세요. (예: 부산 수영구 광안동)"]);
     const insta = fInsta.value.trim();
     if (insta && !/^[A-Za-z0-9._]{1,30}$/.test(insta)) bad.push(["f-insta", "아이디는 영문·숫자·마침표·밑줄만 입력할 수 있습니다."]);
-    if (!state.followStatus) bad.push(["f-follow", "인스타그램 팔로우 확인 또는 인스타그램 없음 중 하나를 선택해 주세요."]);
+    if (!ckFollow.checked) bad.push(["f-follow", "클래시움 인스타그램(@_classium) 팔로우 확인에 체크해 주세요."]);
     if (!state.photo) bad.push(["f-photo", "프로필 사진을 첨부해 주세요."]);
     if (!fProfile.value.trim()) bad.push(["f-profile", "간단한 프로필을 입력해 주세요."]);
     if (collectLinks().some((l) => !/^https?:\/\/\S+\.\S+/i.test(l))) bad.push(["f-video", "올바른 영상 링크(https://…)를 입력해 주세요."]);
@@ -1401,7 +1390,7 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
       phone: formatPhone(fPhone.value),
       region: fRegion.value.trim(),
       instagram: fInsta.value.trim() ? "@" + fInsta.value.trim() : "",
-      instagramFollowStatus: state.followStatus === "B" ? "B" : "A",
+      instagramFollowStatus: "A",
       followConfirm: true,
       profile: fProfile.value.trim(),
       message: fMessage.value.trim(),
@@ -1570,15 +1559,8 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
   function renderDoneSteps(){
     const title = $("#doneNextTitle"), steps = $("#doneSteps");
     if (!title || !steps) return;
-    if (state.followStatus === "B"){
-      title.textContent = "마지막 단계 · 문자로 지원완료 전송";
-      steps.innerHTML = '<li>아래 <b>지원완료 메세지</b> 복사</li>' +
-        '<li><b>' + SMS_NUMBER_DISPLAY + '</b>로 문자 보내기</li>';
-    } else {
-      title.textContent = "마지막 단계 · 인스타그램으로 지원완료 전송";
-      steps.innerHTML = '<li>클래시움 인스타그램 <b>' + escapeHtml(INSTAGRAM_HANDLE) + '</b> 팔로우</li>' +
-        '<li>디엠으로 아래 <b>지원완료</b> 메세지 보내기</li>';
-    }
+    title.textContent = "마지막 단계 · 접수 완료 확인";
+    steps.textContent = "디엠 또는 문자로 지원완료 메세지를 보내 주세요.";
   }
 
   $("#btnBackToForm").addEventListener("click", () => {

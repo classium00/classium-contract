@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<title>[클래시움] 구인·섭외 의뢰서</title>
+<!-- ==========================================================================
+     클래시움 · 구인·섭외 의뢰서 (CLASSIUM ENGAGEMENT REQUEST)
+     --------------------------------------------------------------------------
+     · 저장 서버 연결: 아래 <script> 안 CONFIG.endpoint 에 Apps Script 웹 앱(/exec) 주소 입력
+     · 파일 구성   : index.html / classium_logo.png  (같은 폴더)
+     · 공개 주소   : https://classium00.github.io/classium-contract/request/
+     ========================================================================== -->
+<style>
+:root{
+  --ink:#141414; --ink-2:#3b3b3b; --ink-3:#737373; --ink-4:#a5a5a5;
+  --line:#e3e3e0; --line-2:#cfcfcc; --bg:#eeeeea; --paper:#ffffff; --soft:#f8f8f6;
+  --danger:#b3261e;
+  --sans:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  word-break:keep-all; overflow-x:hidden;
+}
+.page{max-width:640px; margin:0 auto; background:var(--paper); min-height:100dvh; box-shadow:0 0 60px rgba(0,0,0,.07); overflow-x:hidden}
+.vh{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* ---------- 상단 배너 ---------- */
+.hero{
+  background:#141414; color:#fff; text-align:center;
+  padding:calc(42px + env(safe-area-inset-top)) 24px 34px;
+  position:relative; overflow:hidden;
+}
+.hero::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,transparent,#3a3a3a 20%,#5a5a5a 50%,#3a3a3a 80%,transparent)}
+.hero-logo{display:block; margin:0 auto; height:26px; width:auto; max-width:74vw; filter:brightness(0) invert(1); opacity:.96}
+.hairline{display:flex; align-items:center; gap:11px; max-width:248px; margin:24px auto 17px}
+.hairline i{flex:1; height:1px; display:block}
+.hairline i:first-child{background:linear-gradient(90deg,transparent,#7a7a7a)}
+.hairline i:last-child{background:linear-gradient(270deg,transparent,#7a7a7a)}
+.hairline b{width:5px; height:5px; background:#cfcfcf; transform:rotate(45deg); display:block; flex:0 0 auto}
+.hero-en{font-size:10.5px; font-weight:600; letter-spacing:.34em; color:#b9b9b9; text-indent:.34em}
+.hero-title{font-family:var(--serif); font-size:25px; font-weight:700; letter-spacing:-.01em; margin:13px 0 0; color:#fff; line-height:1.35}
+.hero-sub{margin:10px 0 0; font-size:11.5px; letter-spacing:.16em; color:#8d8d8d}
+
+/* ---------- 미리보기 안내 띠 ---------- */
+.demo-bar{
+  background:#f5f4ef; border-bottom:1px dashed #b5b3aa; color:#4a483f;
+  font-size:12px; line-height:1.55; padding:10px 20px; display:flex; gap:8px; align-items:flex-start;
+}
+.demo-bar .dot{width:7px; height:7px; border-radius:50%; background:#8a8778; flex:0 0 auto; margin-top:5px}
+
+/* ---------- 안내문 ---------- */
+.intro{padding:22px 24px 20px; border-bottom:1px solid var(--line); background:#fff}
+.intro-main{margin:0; font-size:14px; font-weight:700; color:var(--ink); line-height:1.6; letter-spacing:-.01em}
+.intro-sub{margin:8px 0 0; font-size:12.5px; color:var(--ink-3); line-height:1.65}
+
+/* ---------- 폼 ---------- */
+form{padding:0 22px 36px; margin:0}
+fieldset{border:0; margin:0; padding:0; min-width:0}
+.field{padding:24px 0 22px; border-bottom:1px solid var(--line)}
+.field:last-of-type{border-bottom:0; padding-bottom:10px}
+.f-head{display:flex; align-items:flex-start; gap:10px; margin-bottom:11px}
+.f-num{font-family:var(--serif); font-size:12px; color:var(--ink-4); letter-spacing:.06em; padding-top:4px; min-width:20px; flex:0 0 auto}
+.f-title{font-size:15px; font-weight:700; color:var(--ink); line-height:1.45; letter-spacing:-.01em; flex:1; padding-top:1px}
+.tag{display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.06em; padding:2px 6px; border-radius:2px; vertical-align:2px; margin-left:7px; line-height:1.5}
+.tag.req{background:#141414; color:#fff}
+.tag.opt{background:#fff; color:#6e6e6e; border:1px solid #c4c4c1}
+.helper{font-size:12px; color:var(--ink-3); line-height:1.6; margin:9px 0 0}
+.field-body{padding-left:30px}
+@media (max-width:400px){ .field-body{padding-left:0} }
+
+input[type=text],input[type=tel],input[type=email],input[type=time],input[type=number],select,textarea{
+  width:100%; font-family:var(--sans); font-size:16px; color:var(--ink);
+  border:1px solid var(--line-2); border-radius:5px; background:#fff; height:50px; padding:0 13px;
+  -webkit-appearance:none; appearance:none; margin:0;
+}
+input[type=time]{min-height:50px; line-height:normal; padding:0 10px}
+input[type=time]::-webkit-date-and-time-value{text-align:left}
+textarea{height:auto; min-height:170px; padding:13px 14px; line-height:1.7; resize:vertical; display:block}
+textarea.ta-sm{min-height:110px}
+input::placeholder,textarea::placeholder{color:#adadaa}
+input:focus,select:focus,textarea:focus{outline:none; border-color:#141414; box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+select{
+  padding-right:32px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+}
+.err-msg{display:none; color:var(--danger); font-size:12px; font-weight:600; margin-top:8px; line-height:1.5}
+.field.invalid .err-msg{display:block}
+.field.invalid .check-card{border-color:var(--danger)}
+/* 검증에 걸린 입력칸만 붉게 표시 */
+.bad{border-color:var(--danger) !important}
+.chips.bad .chip span{border-color:var(--danger)}
+.chips.bad .chip input:checked + span{background:var(--danger); border-color:var(--danger); color:#fff}
+.seg.bad label{color:var(--danger)}
+
+/* ---------- 소제목(한 항목 안의 세부 질문) ---------- */
+.sub-q{display:flex; align-items:center; flex-wrap:wrap; gap:2px; margin:18px 0 9px; font-size:13px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.45}
+.sub-q:first-child{margin-top:0}
+.sub-q .tag{margin-left:6px}
+.sub-q .mini-hint{font-size:11px; font-weight:500; color:var(--ink-3); margin-left:6px; letter-spacing:0}
+.sub-field{margin-top:9px}
+#orgWrap, #recurWrap{margin-top:16px}
+
+/* ---------- 세그먼트 선택 (2지선다) ---------- */
+.seg{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line-2); border-radius:5px; overflow:hidden; background:#fff}
+.seg.seg-3{grid-template-columns:repeat(3,1fr)}
+.seg label{position:relative; height:50px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600; color:#555; cursor:pointer; user-select:none; padding:0 4px; text-align:center; line-height:1.25}
+.seg label + label{border-left:1px solid var(--line-2)}
+.seg input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.seg input:checked + span{color:#fff}
+.seg label:has(input:checked){background:#141414}
+.seg label:has(input:checked) span{color:#fff}
+/* :has 미지원 브라우저 대비 */
+.seg label.on{background:#141414; color:#fff}
+.seg label.on span{color:#fff}
+
+/* ---------- 칩 선택 (다중 · 단일) ---------- */
+.chips{display:flex; flex-wrap:wrap; gap:7px}
+.chip{position:relative; display:inline-flex}
+.chip input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.chip span{
+  display:inline-flex; align-items:center; height:40px; padding:0 14px;
+  border:1px solid var(--line-2); border-radius:20px; background:#fff;
+  font-size:13.5px; font-weight:600; color:#555; letter-spacing:-.01em; cursor:pointer; user-select:none; white-space:nowrap;
+}
+.chip input:checked + span{background:#141414; border-color:#141414; color:#fff}
+.chip input:focus-visible + span{outline:2px solid #141414; outline-offset:2px}
+
+/* ---------- 달력 ---------- */
+.date-display{
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid var(--line-2); border-radius:5px; background:var(--soft); height:60px; padding:0 15px;
+}
+.date-value{font-family:var(--serif); font-size:21px; font-weight:700; letter-spacing:.01em; color:var(--ink); font-variant-numeric:tabular-nums}
+.date-value.empty{font-family:var(--sans); font-size:15px; font-weight:500; color:#a8a8a5}
+.date-ico{width:18px; height:18px; opacity:.5; flex:0 0 auto}
+.quick-date{display:flex; align-items:center; gap:8px; margin-top:10px}
+.quick-date select{flex:1; height:44px; font-size:15px}
+.cal{border:1px solid var(--line); border-radius:6px; margin-top:12px; background:#fff; overflow:hidden}
+.cal-head{display:flex; align-items:center; justify-content:space-between; padding:8px 8px; border-bottom:1px solid var(--line); background:var(--soft)}
+.cal-title{font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:.01em}
+.cal-nav{width:38px; height:38px; border:0; background:none; font-size:21px; line-height:1; color:#3b3b3b; cursor:pointer; border-radius:50%; display:grid; place-items:center}
+.cal-nav:disabled{opacity:.2; cursor:default}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); padding:6px 6px 10px}
+.cal-dow{height:30px; display:grid; place-items:center; font-size:11px; font-weight:700; color:#9a9a97; letter-spacing:.02em}
+.cal-dow.sun,.cal-dow.sat{color:#6c6c69}
+.cal-day{height:40px; border:0; background:none; border-radius:50%; font-family:var(--sans); font-size:14px; color:#222; cursor:pointer; font-variant-numeric:tabular-nums; padding:0}
+.cal-day:hover{background:#f0f0ec}
+.cal-day.sel{background:#141414; color:#fff; font-weight:700}
+.cal-day.today{box-shadow:inset 0 0 0 1px #9a9a97}
+.cal-day.today.sel{box-shadow:none}
+.cal-day.blank{pointer-events:none; visibility:hidden}
+
+/* ---------- 시간 ---------- */
+.time-row{display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center}
+.time-row .tilde{color:#9a9a97; font-size:14px}
+.time-row + .time-note{margin-top:10px}
+
+/* ---------- 악기 · 파트 목록 ---------- */
+.part-list{display:flex; flex-direction:column; gap:8px}
+.part-row{display:flex; gap:8px; align-items:center}
+.part-row .part-name{flex:1; min-width:0; height:48px}
+.stepper{display:flex; align-items:center; border:1px solid var(--line-2); border-radius:5px; height:48px; flex:0 0 auto; background:#fff}
+.stepper button{width:32px; height:46px; border:0; background:none; font-family:var(--sans); font-size:19px; line-height:1; color:#333; cursor:pointer; padding:0}
+.stepper button:active{background:#f0f0ec}
+.stepper .cnt{min-width:26px; text-align:center; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+.stepper .unit{font-size:12px; color:#777; padding-right:9px}
+.part-del{width:42px; height:48px; border:1px solid var(--line-2); border-radius:5px; background:#fff; color:#777; font-size:15px; cursor:pointer; flex:0 0 auto; padding:0}
+.add-btn{display:inline-flex; align-items:center; justify-content:center; width:100%; height:42px; margin-top:9px; border:1px dashed #b9b9b6; border-radius:5px; background:#fff; color:#141414; font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:-.01em; cursor:pointer}
+.add-btn:disabled{opacity:.45; cursor:default}
+.quick-add{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; align-items:center}
+.quick-add .ql{font-size:11.5px; color:var(--ink-3); margin-right:2px}
+.q-btn{height:32px; padding:0 12px; border:1px dashed #b9b9b6; border-radius:16px; background:#fff; font-family:var(--sans); font-size:12.5px; font-weight:600; color:#333; cursor:pointer; white-space:nowrap}
+.q-btn:active{background:#f0f0ec}
+.upload-limit{font-size:11.5px; color:var(--ink-3); margin:9px 0 0; line-height:1.5}
+
+/* ---------- 금액 ---------- */
+.amount-wrap{position:relative}
+.amount-wrap input{padding-right:34px}
+.amount-wrap .won{position:absolute; right:13px; top:50%; transform:translateY(-50%); font-size:15px; color:#8a8a87; pointer-events:none}
+
+/* ---------- 체크 카드 ---------- */
+.check-card{
+  position:relative; display:flex; align-items:flex-start; gap:12px;
+  border:1px solid var(--line-2); border-radius:6px; padding:15px 14px; background:#fff; cursor:pointer; user-select:none;
+}
+.check-card + .check-card{margin-top:9px}
+.check-card input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.check-card .box{
+  width:21px; height:21px; border:1.5px solid #8f8f8c; border-radius:3px; background:#fff;
+  flex:0 0 auto; margin-top:1px; display:grid; place-items:center; transition:background .12s, border-color .12s;
+}
+.check-card .box svg{width:13px; height:11px; opacity:0}
+.check-card input:checked + .box{background:#141414; border-color:#141414}
+.check-card input:checked + .box svg{opacity:1}
+.check-card input:focus-visible + .box{outline:2px solid #141414; outline-offset:3px}
+.check-text{font-size:14px; line-height:1.55; color:var(--ink); font-weight:500; letter-spacing:-.01em}
+
+/* ---------- 안내 박스 ---------- */
+.warn-box{border:1px solid #141414; border-left:4px solid #141414; border-radius:4px; background:var(--soft); padding:15px 16px; margin-bottom:12px}
+.warn-box.soft{border-color:var(--line); border-left:4px solid #b5b5b2; background:#fbfbfa}
+.warn-title{font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px; letter-spacing:-.01em; line-height:1.45}
+.warn-box p{margin:0 0 7px; font-size:12.5px; line-height:1.7; color:#3b3b3b}
+.warn-box p:last-child{margin-bottom:0}
+.warn-box b{font-weight:700; color:var(--ink)}
+
+/* ---------- 제출 ---------- */
+.submit-area{padding-top:26px}
+.submit-note{margin:0 0 14px; font-size:12px; color:var(--ink-3); line-height:1.65; text-align:center}
+.msg-card{margin:0 0 16px; border:1px solid #141414; border-radius:6px; background:var(--soft); padding:14px 13px 13px; text-align:left}
+.msg-card-title{font-size:12px; font-weight:700; letter-spacing:.05em; color:var(--ink); margin-bottom:9px}
+.msg-text{margin:0; padding:11px 12px; border:1px solid var(--line); border-radius:5px; background:#fff; font-family:var(--sans); font-size:12.5px; line-height:1.65; color:#2c2c2c; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere}
+.msg-btns{display:grid; grid-template-columns:1fr; gap:6px; margin-top:9px}
+.msg-btn{display:flex; align-items:center; justify-content:center; height:44px; padding:0 6px; border:1px solid var(--line-2); border-radius:5px; background:#fff; color:#222; font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:-.02em; text-decoration:none; cursor:pointer; white-space:nowrap}
+.msg-btn.primary{background:#141414; border-color:#141414; color:#fff}
+.msg-btn.copied{background:#2f6b4a; border-color:#2f6b4a; color:#fff}
+.msg-note{margin:9px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.55}
+.submit-status{margin-bottom:14px}
+.submit-status .ptext{text-align:center}
+.progress{margin-top:12px}
+.bar{height:5px; border-radius:3px; background:#e6e6e3; overflow:hidden}
+.bar .fill{height:100%; width:0%; background:#141414; border-radius:3px; transition:width .18s linear}
+.ptext{font-size:12px; color:var(--ink-2); margin-top:7px; font-weight:600; font-variant-numeric:tabular-nums}
+.submit-btn{
+  width:100%; height:56px; border:0; border-radius:6px; background:#141414; color:#fff;
+  font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.02em; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:opacity .15s;
+}
+.submit-btn:disabled{opacity:.62; cursor:default}
+.submit-btn:active{opacity:.85}
+.spinner{width:17px; height:17px; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.submit-error{display:none; margin:14px 0 0; padding:12px 14px; border:1px solid #e3b5b2; border-radius:5px; background:#fdf5f4; color:var(--danger); font-size:13px; font-weight:600; line-height:1.55; text-align:center}
+.submit-error.show{display:block}
+.foot{padding:24px 24px calc(30px + env(safe-area-inset-bottom)); text-align:center; border-top:1px solid var(--line); background:var(--soft)}
+.foot .brand{font-family:var(--serif); font-size:15px; letter-spacing:.2em; font-weight:700; color:#2a2a2a}
+.foot .sub{font-size:10.5px; color:#9a9a97; letter-spacing:.14em; margin-top:7px}
+
+/* ---------- 완료 화면 ---------- */
+.done{padding:44px 24px calc(48px + env(safe-area-inset-bottom)); text-align:center; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.done-icon{width:62px; height:62px; margin:0 auto 20px; border-radius:50%; background:#141414; display:grid; place-items:center}
+.done-icon svg{width:28px; height:22px}
+.done-eyebrow{font-size:10.5px; letter-spacing:.3em; color:#9a9a97; font-weight:600; text-indent:.3em}
+.done-title{font-family:var(--serif); font-size:24px; font-weight:700; margin:10px 0 0; letter-spacing:-.01em}
+.done-ref{margin:10px 0 0; font-size:12.5px; color:var(--ink-3); letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.done-ref b{color:var(--ink); font-weight:700; letter-spacing:.04em}
+.done-summary{margin:26px 0 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); text-align:left}
+.done-summary .row{display:flex; justify-content:space-between; gap:16px; padding:11px 2px; border-bottom:1px solid var(--line); font-size:13px}
+.done-summary .row:last-child{border-bottom:0}
+.done-summary .k{color:var(--ink-3); flex:0 0 auto}
+.done-summary .v{color:var(--ink); font-weight:600; text-align:right; overflow-wrap:anywhere; white-space:pre-line}
+.done-next{margin-top:26px; border:1px solid #141414; border-radius:6px; padding:19px 18px 18px; text-align:left; background:var(--soft)}
+.done-next-title{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--ink); margin-bottom:11px}
+.done-instruction{margin:0 0 12px; font-size:13px; line-height:1.65; color:#3b3b3b}
+.done-instruction b{color:var(--ink); font-weight:700}
+.done-note{margin:20px 0 0; font-size:11.5px; color:var(--ink-3); line-height:1.6}
+.done-preview{margin:10px 0 0; font-size:12px; color:#6b5a1f; background:#fbf6e3; border:1px dashed #d8c98d; border-radius:4px; padding:8px 10px; line-height:1.5}
+.done-actions{margin-top:18px; display:flex; gap:8px; justify-content:center}
+.done-actions button{height:40px; padding:0 18px; border-radius:4px; border:1px solid var(--line-2); background:#fff; font-family:var(--sans); font-size:13px; font-weight:600; color:#333; cursor:pointer}
+
+[hidden]{display:none !important}
+@media (min-width:641px){
+  .page{margin:28px auto; min-height:auto; border-radius:2px}
+  .hero{padding-top:46px}
+}
+@media (max-width:360px){
+  .chip span{padding:0 11px; font-size:12.5px}
+  .seg label{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 상단 배너 -->
+  <header class="hero">
+    <img class="hero-logo" src="classium_logo.png" alt="CLASSIUM">
+    <div class="hairline" aria-hidden="true"><i></i><b></b><i></i></div>
+    <div class="hero-en">ENGAGEMENT REQUEST</div>
+    <h1 class="hero-title">[클래시움] 구인·섭외 의뢰서</h1>
+    <p class="hero-sub">CLASSIUM OFFICIAL REQUEST</p>
+  </header>
+
+  <!-- 미리보기(저장 서버 미연결) 안내 띠 -->
+  <div class="demo-bar" id="demoBar" hidden>
+    <span class="dot"></span>
+    <span><b>미리보기 모드</b> — 저장 서버(Apps Script)가 아직 연결되지 않아 입력과 화면은 그대로 확인할 수 있지만, 제출 내용은 실제로 저장되지 않습니다.</span>
+  </div>
+
+  <!-- 안내문 -->
+  <section class="intro" id="introBox">
+    <p class="intro-main">클래시움에 연주자 · 반주자 · 강사 섭외를 의뢰하시는 분을 위한 공식 접수 페이지입니다.</p>
+    <p class="intro-sub"><span class="tag req" style="margin-left:0">필수</span> 표시는 필수 항목입니다. 접수 후 담당자가 내용을 확인하여 입력하신 연락처로 순차 연락드립니다.</p>
+  </section>
+
+  <!-- ================= 의뢰서 폼 ================= -->
+  <form id="requestForm" novalidate autocomplete="on">
+
+    <!-- 01 의뢰 구분 -->
+    <section class="field" id="f-type">
+      <div class="f-head"><span class="f-num">01</span><div class="f-title">의뢰 구분<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="seg" id="typeSeg" role="radiogroup" aria-label="의뢰 구분">
+          <label><input type="radio" name="reqType" value="개인"><span>개인</span></label>
+          <label><input type="radio" name="reqType" value="단체·기관"><span>단체 · 기관</span></label>
+        </div>
+        <div id="orgWrap" hidden>
+          <div class="sub-q">단체 · 기관명<span class="tag req">필수</span></div>
+          <input type="text" id="fOrg" maxlength="80" placeholder="예: ○○합창단 / ○○학교 / ○○성당" autocomplete="organization">
+        </div>
+        <div class="err-msg" id="err-type">의뢰 구분을 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 02 담당자 성함 -->
+    <section class="field" id="f-manager">
+      <div class="f-head"><span class="f-num">02</span><div class="f-title">담당자 성함<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="text" id="fManager" maxlength="40" placeholder="성함을 입력해 주세요" autocomplete="name">
+        <p class="helper">의뢰 건을 담당하시는 분의 성함을 적어 주세요.</p>
+        <div class="err-msg" id="err-manager">담당자 성함을 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 03 담당자 연락처 · 이메일 -->
+    <section class="field" id="f-contact">
+      <div class="f-head"><span class="f-num">03</span><div class="f-title">담당자 연락처 · 이메일<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">연락처<span class="tag req">필수</span></div>
+        <input type="tel" id="fPhone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+        <div class="sub-q">이메일<span class="tag opt">선택</span></div>
+        <input type="email" id="fEmail" maxlength="80" placeholder="example@email.com" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p class="helper">접수 확인과 자료 전달에 사용됩니다. 이메일이 없어도 연락처로 안내드립니다.</p>
+        <div class="err-msg" id="err-contact">담당자 연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</div>
+      </div>
+    </section>
+
+    <!-- 04 의뢰 분야 · 행사명 -->
+    <section class="field" id="f-field">
+      <div class="f-head"><span class="f-num">04</span><div class="f-title">의뢰 분야 · 행사명<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">의뢰 분야<span class="tag req">필수</span><span class="mini-hint">여러 개 선택 가능</span></div>
+        <div class="chips" id="fieldChips" role="group" aria-label="의뢰 분야">
+          <label class="chip"><input type="checkbox" name="fields" value="합창단 반주"><span>합창단 반주</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="공연 연주"><span>공연 연주</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="웨딩 · 행사 연주"><span>웨딩 · 행사 연주</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="레슨 · 강사 대타"><span>레슨 · 강사 대타</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="교회 · 예배"><span>교회 · 예배</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="기타"><span>기타</span></label>
+        </div>
+        <div class="sub-field" id="fieldEtcWrap" hidden>
+          <input type="text" id="fFieldEtc" maxlength="60" placeholder="의뢰 분야를 직접 적어 주세요">
+        </div>
+        <div class="sub-q">행사명 · 상세 내용<span class="tag req">필수</span></div>
+        <input type="text" id="fEventName" maxlength="100" placeholder="예: ○○합창단 정기연주회 / 매주 화요일 피아노 레슨">
+        <p class="helper">행사명이 없다면 진행할 내용을 적어 주세요.</p>
+        <div class="err-msg" id="err-field">의뢰 분야를 하나 이상 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 05 일정 -->
+    <section class="field" id="f-schedule">
+      <div class="f-head"><span class="f-num">05</span><div class="f-title">일정<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">날짜<span class="tag req">필수</span></div>
+        <div class="date-display" id="dateDisplay">
+          <span class="date-value empty" id="dateValue">날짜를 선택해 주세요</span>
+          <svg class="date-ico" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="1.5"/><path d="M2 7.5h14M6 1.8v3.4M12 1.8v3.4"/></svg>
+        </div>
+        <div class="quick-date">
+          <select id="selYear" aria-label="연도 선택"></select>
+          <select id="selMonth" aria-label="월 선택"></select>
+          <select id="selDay" aria-label="일 선택"></select>
+        </div>
+        <div class="cal" id="cal">
+          <div class="cal-head">
+            <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+            <div class="cal-title" id="calTitle">2026년 12월</div>
+            <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="의뢰 일정 달력"></div>
+        </div>
+
+        <div class="sub-q">시간<span class="tag req">필수</span></div>
+        <div class="time-row">
+          <input type="time" id="fTimeStart" aria-label="시작 시간">
+          <span class="tilde">~</span>
+          <input type="time" id="fTimeEnd" aria-label="종료 시간">
+        </div>
+        <input type="text" id="fTimeMemo" class="time-note" maxlength="60" placeholder="시간 메모 (선택) — 예: 리허설 포함, 오후 3시경">
+        <p class="helper">시간이 정해지지 않았다면 시작 시간 대신 시간 메모를 적어 주세요.</p>
+
+        <div class="sub-q">진행 구분<span class="tag req">필수</span></div>
+        <div class="seg" id="schedSeg" role="radiogroup" aria-label="진행 구분">
+          <label><input type="radio" name="scheduleType" value="단발"><span>단발</span></label>
+          <label><input type="radio" name="scheduleType" value="정기"><span>정기</span></label>
+        </div>
+        <div id="recurWrap" hidden>
+          <div class="sub-q">매주 요일<span class="tag req">필수</span><span class="mini-hint">여러 개 선택 가능</span></div>
+          <div class="chips" id="dowChips" role="group" aria-label="매주 요일">
+            <label class="chip"><input type="checkbox" name="dow" value="월"><span>월</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="화"><span>화</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="수"><span>수</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="목"><span>목</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="금"><span>금</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="토"><span>토</span></label>
+            <label class="chip"><input type="checkbox" name="dow" value="일"><span>일</span></label>
+          </div>
+          <div class="sub-q">기간<span class="tag req">필수</span></div>
+          <input type="text" id="fPeriod" maxlength="80" placeholder="예: 2027-01-05 ~ 2027-02-23 / 추후 협의">
+          <p class="helper">정기 의뢰는 첫 일정 날짜를 위 달력에서 선택해 주세요.</p>
+        </div>
+        <div class="err-msg" id="err-schedule">날짜를 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 06 장소 -->
+    <section class="field" id="f-place">
+      <div class="f-head"><span class="f-num">06</span><div class="f-title">장소<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <input type="text" id="fPlace" maxlength="120" placeholder="예: 부산 수영구 광안동 ○○아트홀 (○○로 00)" autocomplete="off">
+        <p class="helper">정확한 주소를 모르면 'OO동 OO건물'처럼 지역 · 건물명까지만 적어 주세요.</p>
+        <div class="err-msg" id="err-place">장소를 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 07 필요한 악기·파트 및 인원 -->
+    <section class="field" id="f-parts">
+      <div class="f-head"><span class="f-num">07</span><div class="f-title">필요한 악기 · 파트 및 인원<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <p class="helper" style="margin-top:0; margin-bottom:11px">필요한 악기 · 파트별로 인원을 적어 주세요. 예: 피아노 1명, 바이올린 2명</p>
+        <div class="part-list" id="partList"></div>
+        <button type="button" class="add-btn" id="addPartBtn">+ 악기 · 파트 추가</button>
+        <div class="quick-add" id="quickAdd">
+          <span class="ql">자주 찾는 항목</span>
+          <button type="button" class="q-btn" data-name="피아노">피아노</button>
+          <button type="button" class="q-btn" data-name="합창 반주">합창 반주</button>
+          <button type="button" class="q-btn" data-name="바이올린">바이올린</button>
+          <button type="button" class="q-btn" data-name="첼로">첼로</button>
+          <button type="button" class="q-btn" data-name="플루트">플루트</button>
+          <button type="button" class="q-btn" data-name="드럼">드럼</button>
+          <button type="button" class="q-btn" data-name="성악">성악</button>
+          <button type="button" class="q-btn" data-name="지휘">지휘</button>
+        </div>
+        <p class="upload-limit">인원은 − / + 로 조정할 수 있습니다.</p>
+        <div class="err-msg" id="err-parts">필요한 악기 · 파트를 하나 이상 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 08 지원자 필수 조건 -->
+    <section class="field" id="f-cond">
+      <div class="f-head"><span class="f-num">08</span><div class="f-title">지원자 필수 조건<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">학력 기준<span class="tag req">필수</span></div>
+        <div class="chips" id="eduChips" role="radiogroup" aria-label="학력 기준">
+          <label class="chip"><input type="radio" name="edu" value="무관"><span>무관</span></label>
+          <label class="chip"><input type="radio" name="edu" value="대학 재학 이상"><span>대학 재학 이상</span></label>
+          <label class="chip"><input type="radio" name="edu" value="학사 이상"><span>학사 이상</span></label>
+          <label class="chip"><input type="radio" name="edu" value="석사 이상"><span>석사 이상</span></label>
+          <label class="chip"><input type="radio" name="edu" value="기타"><span>기타</span></label>
+        </div>
+        <div class="sub-field" id="eduEtcWrap" hidden>
+          <input type="text" id="fEduEtc" maxlength="60" placeholder="학력 조건을 직접 적어 주세요">
+        </div>
+
+        <div class="sub-q">경력 기준<span class="tag req">필수</span></div>
+        <div class="chips" id="expChips" role="radiogroup" aria-label="경력 기준">
+          <label class="chip"><input type="radio" name="exp" value="무관"><span>무관</span></label>
+          <label class="chip"><input type="radio" name="exp" value="경험자만"><span>경험자만</span></label>
+          <label class="chip"><input type="radio" name="exp" value="직접 입력"><span>직접 입력</span></label>
+        </div>
+        <div class="sub-field" id="expEtcWrap" hidden>
+          <input type="text" id="fExpEtc" maxlength="80" placeholder="예: 반주 경력 3년 이상, 합창단 반주 경험">
+        </div>
+
+        <div class="sub-q">성별 · 연령 조건<span class="tag req">필수</span></div>
+        <div class="seg" id="gaSeg" role="radiogroup" aria-label="성별 · 연령 조건">
+          <label><input type="radio" name="genderAge" value="무관"><span>무관</span></label>
+          <label><input type="radio" name="genderAge" value="조건 있음"><span>조건 있음</span></label>
+        </div>
+        <div class="sub-field" id="gaWrap" hidden>
+          <input type="text" id="fGenderAge" maxlength="80" placeholder="예: 20대 후반 ~ 30대 여성 / 성별 무관, 20세 이상">
+        </div>
+
+        <div class="sub-q">지원 영상 제출<span class="tag req">필수</span></div>
+        <div class="seg" id="videoSeg" role="radiogroup" aria-label="지원 영상 제출">
+          <label><input type="radio" name="videoReq" value="선택"><span>선택 제출</span></label>
+          <label><input type="radio" name="videoReq" value="필수"><span>필수 제출</span></label>
+        </div>
+        <div class="sub-field" id="videoWrap" hidden>
+          <input type="text" id="fVideoNote" maxlength="100" placeholder="예: 합창단 반주 영상 1개 (최근 1년 이내)">
+        </div>
+        <p class="helper">영상 제출을 필수로 받아야 한다면 필요한 영상 내용을 함께 적어 주세요.</p>
+
+        <div class="sub-q">기타 필수 · 우대 조건<span class="tag opt">선택</span></div>
+        <textarea id="fOtherCond" class="ta-sm" maxlength="600" placeholder="예)&#10;· 필수 — 당일 리허설 참석 가능한 분&#10;· 우대 — 합창단 반주 경험자, 자차 소지자"></textarea>
+        <div class="err-msg" id="err-cond">학력 기준을 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 09 페이(예산) 및 지급 일정 -->
+    <section class="field" id="f-pay">
+      <div class="f-head"><span class="f-num">09</span><div class="f-title">페이(예산) 및 지급 일정<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">페이 (예산)<span class="tag req">필수</span></div>
+        <div class="seg" id="paySeg" role="radiogroup" aria-label="페이 예산">
+          <label><input type="radio" name="payMode" value="금액"><span>금액 입력</span></label>
+          <label><input type="radio" name="payMode" value="협의"><span>협의</span></label>
+        </div>
+        <div class="sub-field" id="payAmtWrap" hidden>
+          <div class="amount-wrap">
+            <input type="text" id="fPayAmount" inputmode="numeric" maxlength="12" placeholder="예: 300,000">
+            <span class="won">원</span>
+          </div>
+          <p class="helper">총 금액 · 세전 기준으로 적어 주세요.</p>
+        </div>
+
+        <div class="sub-q">지급 유형<span class="tag req">필수</span></div>
+        <div class="chips" id="taxChips" role="radiogroup" aria-label="지급 유형">
+          <label class="chip"><input type="radio" name="payTax" value="원천징수 3.3% 공제 후 지급"><span>원천징수 3.3% 공제 후 지급</span></label>
+          <label class="chip"><input type="radio" name="payTax" value="세금계산서 발행"><span>세금계산서 발행</span></label>
+          <label class="chip"><input type="radio" name="payTax" value="기타 · 협의"><span>기타 · 협의</span></label>
+        </div>
+
+        <div class="sub-q">지급 시기<span class="tag req">필수</span></div>
+        <input type="text" id="fPaySchedule" maxlength="60" placeholder="예: 공연 당일 / 공연 종료 후 7일 이내">
+        <div class="err-msg" id="err-pay">페이(예산)를 선택해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 10 악보·자료 제공 시기 및 리허설 여부 -->
+    <section class="field" id="f-etc">
+      <div class="f-head"><span class="f-num">10</span><div class="f-title">악보 · 자료 제공 시기 및 리허설 여부<span class="tag opt">선택</span></div></div>
+      <div class="field-body">
+        <div class="sub-q">리허설 일정<span class="tag opt">선택</span></div>
+        <div class="seg seg-3" id="rehSeg" role="radiogroup" aria-label="리허설 여부">
+          <label><input type="radio" name="rehearsal" value="있음"><span>있음</span></label>
+          <label><input type="radio" name="rehearsal" value="없음"><span>없음</span></label>
+          <label><input type="radio" name="rehearsal" value="미정"><span>미정</span></label>
+        </div>
+        <div class="sub-field" id="rehWrap" hidden>
+          <input type="text" id="fRehDetail" maxlength="100" placeholder="예: 2027-01-14 (목) 19:00, ○○아트홀 (본 공연 전 1회)">
+        </div>
+        <div class="sub-q">악보 · 자료 제공 예정일<span class="tag opt">선택</span></div>
+        <input type="text" id="fScoreDate" maxlength="60" placeholder="예: 공연 2주 전 / 2027-01-05">
+        <p class="helper">리허설과 악보 제공 계획을 미리 알려주시면 지원자 안내에 도움이 됩니다.</p>
+        <div class="err-msg" id="err-etc">리허설 일정과 장소를 입력해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 11 기타 요청 사항 -->
+    <section class="field" id="f-extra">
+      <div class="f-head"><span class="f-num">11</span><div class="f-title">기타 요청 사항<span class="tag opt">선택</span></div></div>
+      <div class="field-body">
+        <textarea id="fExtra" maxlength="800" placeholder="의뢰와 관련해 추가로 전달하실 내용이나 궁금한 점을 자유롭게 적어 주세요."></textarea>
+      </div>
+    </section>
+
+    <!-- 12 개인정보 동의 -->
+    <section class="field" id="f-privacy">
+      <div class="f-head"><span class="f-num">12</span><div class="f-title">개인정보 수집·이용 동의<span class="tag req">필수</span></div></div>
+      <div class="field-body">
+        <div class="warn-box soft">
+          <div class="warn-title">개인정보 수집·이용 안내</div>
+          <p>· 수집 항목: 담당자 성함, 연락처, 이메일, 단체·기관명, 의뢰 내용(분야 · 일정 · 장소 · 조건 · 페이 등)</p>
+          <p>· 이용 목적: 섭외 의뢰 검토, 연주자 · 강사 매칭 및 안내 연락</p>
+          <p>· 보유 기간: 의뢰 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
+          <p>· 동의를 거부할 수 있으나, 필수 항목에 동의하지 않을 경우 의뢰 접수가 제한됩니다.</p>
+        </div>
+        <label class="check-card">
+          <input type="checkbox" id="ckPrivacy">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 개인정보 수집 및 이용에 동의합니다.</span>
+        </label>
+        <div class="err-msg" id="err-privacy">개인정보 수집 및 이용에 동의해 주세요.</div>
+      </div>
+    </section>
+
+    <!-- 제출 -->
+    <div class="submit-area">
+      <p class="submit-note">제출하시면 <b>접수번호</b>가 발급되며, 담당자가 내용을 확인한 뒤<br>입력하신 연락처로 연락드립니다.</p>
+      <div class="submit-status" id="submitStatus" hidden>
+        <div class="bar"><div class="fill" id="submitFill"></div></div>
+        <div class="ptext" id="submitStatusText"></div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="spinner" id="submitSpinner" hidden></span>
+        <span id="submitBtnText">의뢰서 제출하기</span>
+      </button>
+      <div class="submit-error" id="submitError" role="alert"></div>
+    </div>
+  </form>
+
+  <!-- ================= 완료 화면 ================= -->
+  <section class="done" id="doneScreen" hidden>
+    <div class="done-icon">
+      <svg viewBox="0 0 28 22" fill="none"><path d="M2.4 11.6l7.2 7.2L25.6 2.8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="done-eyebrow">REQUEST RECEIVED</div>
+    <h2 class="done-title">의뢰서가 접수되었습니다</h2>
+    <p class="done-ref">접수번호 <b id="doneRef">—</b></p>
+    <div class="done-summary" id="doneSummary"></div>
+    <div class="done-next">
+      <div class="done-next-title" id="doneNextTitle">접수 내용 확인</div>
+      <p class="done-instruction" id="doneSteps">아래 <b>의뢰 내용 요약</b>을 복사해 두시면 이후 문의 시 편리합니다. 담당자가 내용을 확인한 뒤 입력하신 연락처로 연락드립니다.</p>
+      <div class="msg-card" id="doneMsgCard" style="margin:0">
+        <div class="msg-card-title">의뢰 내용 요약</div>
+        <pre class="msg-text" id="doneMsgText"></pre>
+        <div class="msg-btns">
+          <button type="button" class="msg-btn primary msg-copy">문구 복사</button>
+        </div>
+      </div>
+    </div>
+    <p class="done-note" id="doneNote">제출하신 내용은 클래시움 구인 · 섭외 의뢰 관리 시트에 안전하게 저장되었습니다.</p>
+    <p class="done-preview" id="donePreview" hidden>미리보기 모드 — 실제 저장은 진행되지 않았습니다. 저장 서버(Apps Script)를 연결하면 그대로 접수가 시작됩니다.</p>
+    <div class="done-actions" id="donePreviewActions" hidden>
+      <button type="button" id="btnBackToForm">작성 화면으로 돌아가기</button>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="foot" id="pageFoot">
+    <div class="brand">CLASSIUM</div>
+    <div class="sub">@_classium · 클래시움</div>
+  </footer>
+</div>
+
+<datalist id="instrumentList">
+  <option value="피아노"></option>
+  <option value="합창 반주"></option>
+  <option value="오르간"></option>
+  <option value="바이올린"></option>
+  <option value="비올라"></option>
+  <option value="첼로"></option>
+  <option value="더블베이스"></option>
+  <option value="플루트"></option>
+  <option value="오보에"></option>
+  <option value="클라리넷"></option>
+  <option value="바순"></option>
+  <option value="색소폰"></option>
+  <option value="호른"></option>
+  <option value="트럼펫"></option>
+  <option value="트롬본"></option>
+  <option value="튜바"></option>
+  <option value="드럼"></option>
+  <option value="퍼커션"></option>
+  <option value="기타"></option>
+  <option value="베이스"></option>
+  <option value="성악"></option>
+  <option value="지휘"></option>
+  <option value="앙상블"></option>
+  <option value="오케스트라"></option>
+  <option value="그룹 레슨"></option>
+</datalist>
+
+<noscript>
+  <div style="max-width:640px;margin:0 auto;padding:24px;font-size:14px;text-align:center">이 의뢰서는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용한 뒤 다시 열어 주세요.</div>
+</noscript>
+
+<script>
+/* ==========================================================================
+   ★ 설정 (이 부분만 고치면 됩니다) ★
+   ========================================================================== */
+const INSTAGRAM_HANDLE = "@_classium";                          // 클래시움 인스타그램 아이디
+const INSTAGRAM_URL    = "https://www.instagram.com/_classium/"; // 인스타그램 프로필 주소
+/* ========================================================================== */
+
+/* 저장 서버 설정 ------------------------------------------------------------
+   endpoint : Apps Script 웹 앱을 배포하면 나오는 /exec 주소를 붙여넣으세요.
+              비어 있으면 미리보기 모드로 동작하며 실제 저장은 되지 않습니다.
+   -------------------------------------------------------------------------- */
+const CONFIG = {
+  endpoint: "",
+  instagram: { handle: INSTAGRAM_HANDLE, url: INSTAGRAM_URL }
+};
+
+(function(){
+  "use strict";
+
+  const $ = (sel) => document.querySelector(sel);
+  const DEMO = !CONFIG.endpoint;
+  const WEEK_KO = ["일","월","화","수","목","금","토"];
+  const TODAY = new Date();
+  const MIN_YEAR = TODAY.getFullYear();
+  const MAX_YEAR = MIN_YEAR + 3;
+
+  const state = {
+    date: null,                         // {y,m,d}
+    cal: { y: TODAY.getFullYear(), m: TODAY.getMonth() + 1 },
+    parts: [{ key: 1, name: "", count: 1 }],
+    nextPartKey: 2,
+    submitting: false,
+    requestId: null,
+    done: false,
+    dirty: false
+  };
+
+  /* ---------- 유틸 ---------- */
+  const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const daysInMonth = (y, m) => new Date(y, m, 0).getDate();
+  const weekdayKo = (y, m, d) => WEEK_KO[new Date(y, m - 1, d).getDay()];
+  const fmtDate = (o) => o.y + "-" + pad2(o.m) + "-" + pad2(o.d) + " (" + weekdayKo(o.y, o.m, o.d) + ")";
+  const todayStamp = () => "" + TODAY.getFullYear() + pad2(TODAY.getMonth() + 1) + pad2(TODAY.getDate());
+  const rand4 = () => {
+    const arr = new Uint32Array(1);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else arr[0] = Math.floor(Math.random() * 0xFFFFFFFF);
+    return String(1000 + (arr[0] % 9000));
+  };
+  const makeRid = () => "REQ-" + todayStamp() + "-" + rand4();
+  const escapeHtml = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const escapeAttr = (s) => escapeHtml(s);
+
+  /* ---------- 달력 ---------- */
+  const calPrev = $("#calPrev"), calNext = $("#calNext"), calTitle = $("#calTitle"),
+        calGrid = $("#calGrid"), selYear = $("#selYear"), selMonth = $("#selMonth"), selDay = $("#selDay"),
+        dateValue = $("#dateValue");
+
+  function initCalendar(){
+    let yOpts = "";
+    for (let y = MIN_YEAR; y <= MAX_YEAR; y++) yOpts += '<option value="' + y + '">' + y + "년</option>";
+    selYear.innerHTML = yOpts;
+    selMonth.innerHTML = '<option value="">월</option>' +
+      Array.from({length: 12}, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>').join("");
+    selDay.innerHTML = '<option value="">일</option>' +
+      Array.from({length: 31}, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>').join("");
+    selYear.value = String(state.cal.y);
+    selMonth.value = String(state.cal.m);
+    renderCalendar();
+  }
+
+  function populateDays(y, month, keepDay){
+    const dim = month ? daysInMonth(y, month) : 31;
+    let html = '<option value="">일</option>';
+    for (let i = 1; i <= dim; i++) html += '<option value="' + i + '">' + i + '일</option>';
+    selDay.innerHTML = html;
+    if (keepDay && keepDay <= dim) selDay.value = String(keepDay);
+    else selDay.value = "";
+  }
+
+  function renderCalendar(){
+    const y = state.cal.y, m = state.cal.m;
+    calTitle.textContent = y + "년 " + m + "월";
+    calPrev.disabled = (y <= MIN_YEAR && m <= 1);
+    calNext.disabled = (y >= MAX_YEAR && m >= 12);
+    selYear.value = String(y);
+    selMonth.value = String(m);
+
+    let html = "";
+    WEEK_KO.forEach((w, i) => {
+      html += '<div class="cal-dow' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + w + "</div>";
+    });
+    const firstDow = new Date(y, m - 1, 1).getDay();
+    for (let i = 0; i < firstDow; i++) html += '<div class="cal-day blank"></div>';
+    const dim = daysInMonth(y, m);
+    for (let d = 1; d <= dim; d++){
+      const sel = state.date && state.date.y === y && state.date.m === m && state.date.d === d;
+      const isToday = TODAY.getFullYear() === y && TODAY.getMonth() + 1 === m && TODAY.getDate() === d;
+      html += '<button type="button" class="cal-day' + (sel ? " sel" : "") + (isToday ? " today" : "") + '" data-d="' + d + '" aria-label="' + y + "년 " + m + "월 " + d + "일 " + weekdayKo(y, m, d) + '요일"' + (sel ? ' aria-pressed="true"' : "") + ">" + d + "</button>";
+    }
+    calGrid.innerHTML = html;
+  }
+
+  function selectDate(y, m, d){
+    state.date = { y: y, m: m, d: d };
+    state.dirty = true;
+    dateValue.textContent = fmtDate(state.date);
+    dateValue.classList.remove("empty");
+    state.cal = { y: y, m: m };
+    populateDays(y, m, d);
+    renderCalendar();
+    clearFieldError("f-schedule");
+  }
+
+  calPrev.addEventListener("click", () => {
+    if (state.cal.m > 1){ state.cal.m--; }
+    else if (state.cal.y > MIN_YEAR){ state.cal.y--; state.cal.m = 12; }
+    renderCalendar();
+  });
+  calNext.addEventListener("click", () => {
+    if (state.cal.m < 12){ state.cal.m++; }
+    else if (state.cal.y < MAX_YEAR){ state.cal.y++; state.cal.m = 1; }
+    renderCalendar();
+  });
+  calGrid.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".cal-day[data-d]");
+    if (!btn) return;
+    selectDate(state.cal.y, state.cal.m, parseInt(btn.dataset.d, 10));
+  });
+  selYear.addEventListener("change", () => {
+    const y = parseInt(selYear.value, 10);
+    if (!y) return;
+    state.cal.y = y;
+    if (state.date) selectDate(y, state.cal.m, Math.min(state.date.d, daysInMonth(y, state.cal.m)));
+    else renderCalendar();
+  });
+  selMonth.addEventListener("change", () => {
+    const m = parseInt(selMonth.value, 10);
+    if (!m) return;
+    state.cal.m = m;
+    const curDay = state.date ? Math.min(state.date.d, daysInMonth(state.cal.y, m)) : 0;
+    populateDays(state.cal.y, m, curDay);
+    if (state.date){ selectDate(state.cal.y, m, curDay); }
+    else renderCalendar();
+  });
+  selDay.addEventListener("change", () => {
+    const d = parseInt(selDay.value, 10);
+    if (!d) return;
+    let m = parseInt(selMonth.value, 10);
+    if (!m){ m = state.cal.m; selMonth.value = String(m); populateDays(state.cal.y, m, d); }
+    selectDate(state.cal.y, m, d);
+  });
+
+  /* ---------- 입력 요소 참조 ---------- */
+  const form = $("#requestForm");
+  const fOrg = $("#fOrg"), fManager = $("#fManager"), fPhone = $("#fPhone"), fEmail = $("#fEmail"),
+        fFieldEtc = $("#fFieldEtc"), fEventName = $("#fEventName"),
+        fTimeStart = $("#fTimeStart"), fTimeEnd = $("#fTimeEnd"), fTimeMemo = $("#fTimeMemo"), fPeriod = $("#fPeriod"),
+        fPlace = $("#fPlace"), fEduEtc = $("#fEduEtc"), fExpEtc = $("#fExpEtc"), fGenderAge = $("#fGenderAge"),
+        fVideoNote = $("#fVideoNote"), fOtherCond = $("#fOtherCond"), fPayAmount = $("#fPayAmount"),
+        fPaySchedule = $("#fPaySchedule"), fRehDetail = $("#fRehDetail"), fScoreDate = $("#fScoreDate"),
+        fExtra = $("#fExtra"), ckPrivacy = $("#ckPrivacy");
+
+  function radios(name){ return Array.from(document.querySelectorAll('input[name="' + name + '"]')); }
+  function radioVal(name){ const el = radios(name).find((r) => r.checked); return el ? el.value : ""; }
+  function checksVal(name){ return radios(name).filter((r) => r.checked).map((r) => r.value); }
+
+  /* ---------- 오류 표시 ---------- */
+  function showFieldError(fieldId, msg, targetSel){
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    field.querySelectorAll(".bad").forEach((el) => el.classList.remove("bad"));
+    const err = field.querySelector(".err-msg");
+    if (err && msg) err.textContent = msg;
+    field.classList.add("invalid");
+    if (targetSel){
+      const t = field.querySelector(targetSel);
+      if (t) t.classList.add("bad");
+    }
+  }
+  function clearFieldError(fieldId){
+    const field = document.getElementById(fieldId);
+    if (field){
+      field.classList.remove("invalid");
+      field.querySelectorAll(".bad").forEach((el) => el.classList.remove("bad"));
+    }
+  }
+  function clearAllErrors(){
+    document.querySelectorAll(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+  }
+
+  /* ---------- 표시/숨김 (선택에 따라 달라지는 입력칸) ---------- */
+  function syncVisibility(){
+    $("#orgWrap").hidden = radioVal("reqType") !== "단체·기관";
+    $("#fieldEtcWrap").hidden = !checksVal("fields").includes("기타");
+    $("#recurWrap").hidden = radioVal("scheduleType") !== "정기";
+    $("#eduEtcWrap").hidden = radioVal("edu") !== "기타";
+    $("#expEtcWrap").hidden = radioVal("exp") !== "직접 입력";
+    $("#gaWrap").hidden = radioVal("genderAge") !== "조건 있음";
+    $("#videoWrap").hidden = radioVal("videoReq") !== "필수";
+    $("#payAmtWrap").hidden = radioVal("payMode") !== "금액";
+    $("#rehWrap").hidden = radioVal("rehearsal") !== "있음";
+  }
+
+  // 세그먼트(:has 미지원 대비 .on 클래스 유지)
+  ["typeSeg","schedSeg","gaSeg","videoSeg","paySeg","rehSeg"].forEach((id) => {
+    const seg = document.getElementById(id);
+    if (!seg) return;
+    seg.querySelectorAll('input[type="radio"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        seg.querySelectorAll("label").forEach((lb) => lb.classList.toggle("on", lb.querySelector("input").checked));
+        syncVisibility();
+      });
+    });
+  });
+  document.querySelectorAll('input[name="fields"], input[name="dow"], input[name="edu"], input[name="exp"], input[name="payTax"]').forEach((r) => {
+    r.addEventListener("change", syncVisibility);
+  });
+
+  /* ---------- 연락처 · 금액 서식 ---------- */
+  function formatPhone(v){
+    let d = String(v || "").replace(/\D/g, "");
+    if (d.length > 11) d = d.slice(0, 11);
+    if (!d) return "";
+    if (d.startsWith("02")){
+      if (d.length <= 2) return d;
+      if (d.length <= 5) return "02-" + d.slice(2);
+      if (d.length <= 9) return "02-" + d.slice(2, 5) + "-" + d.slice(5);
+      return "02-" + d.slice(2, 6) + "-" + d.slice(6, 10);
+    }
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+  fPhone.addEventListener("input", () => {
+    const before = fPhone.value;
+    const formatted = formatPhone(before);
+    if (formatted !== before){
+      fPhone.value = formatted;
+      try { fPhone.setSelectionRange(formatted.length, formatted.length); } catch(e){}
+    }
+  });
+
+  function formatAmount(v){
+    const d = String(v || "").replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 9);
+    if (!d) return "";
+    return d.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  fPayAmount.addEventListener("input", () => {
+    const before = fPayAmount.value;
+    const formatted = formatAmount(before);
+    if (formatted !== before) fPayAmount.value = formatted;
+  });
+
+  /* ---------- 악기 · 파트 목록 ---------- */
+  const partList = $("#partList");
+
+  function renderParts(focusKey){
+    partList.innerHTML = state.parts.map((p) =>
+      '<div class="part-row" data-key="' + p.key + '">' +
+        '<input type="text" class="part-name" list="instrumentList" maxlength="40" placeholder="악기 · 파트" value="' + escapeAttr(p.name) + '" aria-label="악기 · 파트">' +
+        '<div class="stepper">' +
+          '<button type="button" class="step-dec" aria-label="인원 줄이기">−</button>' +
+          '<span class="cnt">' + p.count + '</span>' +
+          '<button type="button" class="step-inc" aria-label="인원 늘리기">+</button>' +
+          '<span class="unit">명</span>' +
+        '</div>' +
+        '<button type="button" class="part-del" aria-label="삭제">✕</button>' +
+      '</div>').join("");
+    if (focusKey){
+      const row = partList.querySelector('.part-row[data-key="' + focusKey + '"] .part-name');
+      if (row) { try { row.focus({ preventScroll: true }); } catch(e){} }
+    }
+  }
+
+  function addPart(name){
+    const empty = state.parts.find((p) => !p.name.trim());
+    if (empty){ empty.name = name; renderParts(empty.key); }
+    else { const k = state.nextPartKey++; state.parts.push({ key: k, name: name, count: 1 }); renderParts(k); }
+    state.dirty = true;
+    clearFieldError("f-parts");
+  }
+
+  partList.addEventListener("input", (ev) => {
+    const row = ev.target.closest(".part-row");
+    if (!row) return;
+    const key = parseInt(row.dataset.key, 10);
+    const p = state.parts.find((x) => x.key === key);
+    if (p) p.name = ev.target.value;
+    state.dirty = true;
+    clearFieldError("f-parts");
+  });
+  partList.addEventListener("click", (ev) => {
+    const row = ev.target.closest(".part-row");
+    if (!row) return;
+    const key = parseInt(row.dataset.key, 10);
+    const idx = state.parts.findIndex((x) => x.key === key);
+    if (idx < 0) return;
+    const p = state.parts[idx];
+    if (ev.target.closest(".step-inc")){
+      p.count = Math.min(30, p.count + 1); renderParts();
+    } else if (ev.target.closest(".step-dec")){
+      p.count = Math.max(1, p.count - 1); renderParts();
+    } else if (ev.target.closest(".part-del")){
+      if (state.parts.length <= 1){ state.parts[0].name = ""; state.parts[0].count = 1; }
+      else state.parts.splice(idx, 1);
+      renderParts();
+    }
+    state.dirty = true;
+  });
+  $("#addPartBtn").addEventListener("click", () => {
+    if (state.parts.length >= 12) return;
+    const k = state.nextPartKey++;
+    state.parts.push({ key: k, name: "", count: 1 });
+    renderParts(k);
+    state.dirty = true;
+  });
+  $("#quickAdd").addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".q-btn");
+    if (!btn) return;
+    const name = btn.dataset.name || "";
+    if (!name) return;
+    // 이미 같은 항목이 있으면 인원만 +1
+    const exist = state.parts.find((p) => p.name.trim() === name);
+    if (exist){ exist.count = Math.min(30, exist.count + 1); renderParts(); return; }
+    addPart(name);
+  });
+
+  function collectParts(){
+    return state.parts
+      .map((p) => ({ name: String(p.name || "").trim(), count: p.count }))
+      .filter((p) => p.name)
+      .map((p) => p.name + " " + p.count + "명");
+  }
+
+  /* ---------- 검증 ---------- */
+  function validateForm(){
+    const bad = [];
+
+    // 01 의뢰 구분
+    const rt = radioVal("reqType");
+    if (!rt) bad.push(["f-type", "의뢰 구분을 선택해 주세요.", "#typeSeg"]);
+    else if (rt === "단체·기관" && !fOrg.value.trim()) bad.push(["f-type", "단체 · 기관명을 입력해 주세요.", "#fOrg"]);
+
+    // 02 담당자 성함
+    if (!fManager.value.trim()) bad.push(["f-manager", "담당자 성함을 입력해 주세요.", "#fManager"]);
+
+    // 03 연락처 · 이메일
+    const digits = fPhone.value.replace(/\D/g, "");
+    if (!/^0\d{8,10}$/.test(digits)) bad.push(["f-contact", "담당자 연락처를 정확히 입력해 주세요. (예: 010-1234-5678)", "#fPhone"]);
+    else if (fEmail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim())) bad.push(["f-contact", "이메일 주소 형식을 확인해 주세요.", "#fEmail"]);
+
+    // 04 의뢰 분야 · 행사명
+    const flds = checksVal("fields");
+    if (!flds.length) bad.push(["f-field", "의뢰 분야를 하나 이상 선택해 주세요.", "#fieldChips"]);
+    else if (flds.includes("기타") && !fFieldEtc.value.trim()) bad.push(["f-field", "기타 분야를 직접 입력해 주세요.", "#fFieldEtc"]);
+    else if (!fEventName.value.trim()) bad.push(["f-field", "행사명 또는 진행 내용을 입력해 주세요.", "#fEventName"]);
+
+    // 05 일정
+    if (!state.date) bad.push(["f-schedule", "의뢰 일정 날짜를 선택해 주세요.", "#dateDisplay"]);
+    else if (!fTimeStart.value && !fTimeMemo.value.trim()) bad.push(["f-schedule", "시간을 선택하거나 시간 메모를 입력해 주세요.", ".time-row"]);
+    else if (fTimeEnd.value && !fTimeStart.value) bad.push(["f-schedule", "종료 시간만 입력하지 말고 시작 시간도 선택해 주세요.", ".time-row"]);
+    else if (!radioVal("scheduleType")) bad.push(["f-schedule", "단발 · 정기 구분을 선택해 주세요.", "#schedSeg"]);
+    else if (radioVal("scheduleType") === "정기" && !checksVal("dow").length) bad.push(["f-schedule", "매주 요일을 선택해 주세요.", "#dowChips"]);
+    else if (radioVal("scheduleType") === "정기" && !fPeriod.value.trim()) bad.push(["f-schedule", "정기 기간을 입력해 주세요. (예: 2027-01-05 ~ 2027-02-23 / 추후 협의)", "#fPeriod"]);
+
+    // 06 장소
+    if (!fPlace.value.trim()) bad.push(["f-place", "장소를 입력해 주세요.", "#fPlace"]);
+
+    // 07 악기 · 파트 및 인원
+    if (!collectParts().length) bad.push(["f-parts", "필요한 악기 · 파트를 하나 이상 입력해 주세요.", "#partList"]);
+
+    // 08 지원자 필수 조건
+    const edu = radioVal("edu");
+    if (!edu) bad.push(["f-cond", "학력 기준을 선택해 주세요.", "#eduChips"]);
+    else if (edu === "기타" && !fEduEtc.value.trim()) bad.push(["f-cond", "학력 조건을 직접 입력해 주세요.", "#fEduEtc"]);
+    else {
+      const exp = radioVal("exp");
+      if (!exp) bad.push(["f-cond", "경력 기준을 선택해 주세요.", "#expChips"]);
+      else if (exp === "직접 입력" && !fExpEtc.value.trim()) bad.push(["f-cond", "경력 조건을 직접 입력해 주세요.", "#fExpEtc"]);
+      else if (!radioVal("genderAge")) bad.push(["f-cond", "성별 · 연령 조건을 선택해 주세요.", "#gaSeg"]);
+      else if (radioVal("genderAge") === "조건 있음" && !fGenderAge.value.trim()) bad.push(["f-cond", "성별 · 연령 조건을 입력해 주세요.", "#fGenderAge"]);
+      else if (!radioVal("videoReq")) bad.push(["f-cond", "지원 영상 제출 여부를 선택해 주세요.", "#videoSeg"]);
+      else if (radioVal("videoReq") === "필수" && !fVideoNote.value.trim()) bad.push(["f-cond", "필요한 영상 내용을 입력해 주세요.", "#fVideoNote"]);
+    }
+
+    // 09 페이 · 지급 일정
+    const payMode = radioVal("payMode");
+    if (!payMode) bad.push(["f-pay", "페이(예산)를 선택해 주세요.", "#paySeg"]);
+    else if (payMode === "금액" && !formatAmount(fPayAmount.value)) bad.push(["f-pay", "페이 금액을 입력해 주세요.", "#fPayAmount"]);
+    else if (!radioVal("payTax")) bad.push(["f-pay", "지급 유형을 선택해 주세요.", "#taxChips"]);
+    else if (!fPaySchedule.value.trim()) bad.push(["f-pay", "지급 시기를 입력해 주세요. (예: 공연 당일 / 공연 종료 후 7일 이내)", "#fPaySchedule"]);
+
+    // 10 리허설 (선택)
+    if (radioVal("rehearsal") === "있음" && !fRehDetail.value.trim()) bad.push(["f-etc", "리허설 일정과 장소를 입력해 주세요.", "#fRehDetail"]);
+
+    // 12 개인정보 동의
+    if (!ckPrivacy.checked) bad.push(["f-privacy", "개인정보 수집 및 이용에 동의해 주세요.", ""]);
+
+    return bad;
+  }
+
+  /* ---------- 요약 문구 ---------- */
+  function buildSummaryObject(){
+    const rt = radioVal("reqType");
+    const org = rt === "단체·기관" ? fOrg.value.trim() : "";
+    const fields = checksVal("fields").map((v) => v === "기타" ? (fFieldEtc.value.trim() || "기타") : v);
+    const times = [];
+    if (fTimeStart.value && fTimeEnd.value) times.push(fTimeStart.value + " ~ " + fTimeEnd.value);
+    else if (fTimeStart.value) times.push(fTimeStart.value + " ~");
+    if (fTimeMemo.value.trim()) times.push(fTimeMemo.value.trim());
+    let scheduleText = state.date ? fmtDate(state.date) : "";
+    if (times.length) scheduleText += " " + times.join(" · ");
+    if (radioVal("scheduleType") === "정기"){
+      const dow = checksVal("dow");
+      scheduleText += " / 정기 · 매주 " + dow.join("·") + "요일" + (fPeriod.value.trim() ? " (" + fPeriod.value.trim() + ")" : "");
+    }
+
+    const edu = radioVal("edu");
+    const exp = radioVal("exp");
+    const ga = radioVal("genderAge");
+    const vid = radioVal("videoReq");
+    const payMode = radioVal("payMode");
+    const payAmt = formatAmount(fPayAmount.value);
+    const parts = collectParts();
+
+    return {
+      requestType: rt,
+      organization: org,
+      requestTypeText: rt + (org ? " (" + org + ")" : ""),
+      managerName: fManager.value.trim(),
+      phone: formatPhone(fPhone.value),
+      email: fEmail.value.trim(),
+      fields: fields,
+      fieldsText: fields.join(", "),
+      eventName: fEventName.value.trim(),
+      date: state.date ? fmtDate(state.date) : "",
+      scheduleText: scheduleText,
+      scheduleType: radioVal("scheduleType"),
+      weekdays: checksVal("dow"),
+      period: fPeriod.value.trim(),
+      timeStart: fTimeStart.value,
+      timeEnd: fTimeEnd.value,
+      timeMemo: fTimeMemo.value.trim(),
+      location: fPlace.value.trim(),
+      parts: parts,
+      partsText: parts.join(", "),
+      education: edu + (edu === "기타" && fEduEtc.value.trim() ? ": " + fEduEtc.value.trim() : ""),
+      experience: exp === "직접 입력" ? "직접 입력: " + fExpEtc.value.trim() : exp,
+      genderAge: ga === "조건 있음" ? "조건 있음: " + fGenderAge.value.trim() : ga,
+      videoRequired: vid,
+      videoNote: vid === "필수" ? fVideoNote.value.trim() : "",
+      otherConditions: fOtherCond.value.trim(),
+      payMode: payMode,
+      payAmount: payMode === "금액" ? payAmt + "원" : "협의",
+      payTax: radioVal("payTax"),
+      paySchedule: fPaySchedule.value.trim(),
+      rehearsal: radioVal("rehearsal") || "미정",
+      rehearsalDetail: radioVal("rehearsal") === "있음" ? fRehDetail.value.trim() : "",
+      scoreDate: fScoreDate.value.trim(),
+      extraRequest: fExtra.value.trim()
+    };
+  }
+
+  let lastSummary = null;
+
+  function buildSummaryText(s, rid){
+    const L = [];
+    L.push("[클래시움] 구인·섭외 의뢰 접수");
+    if (rid) L.push("· 접수번호: " + rid);
+    L.push("· 의뢰 구분: " + (s.requestTypeText || "-"));
+    L.push("· 담당자: " + (s.managerName || "-") + (s.phone ? " · " + s.phone : ""));
+    if (s.email) L.push("· 이메일: " + s.email);
+    L.push("· 의뢰 분야: " + (s.fieldsText || "-"));
+    L.push("· 행사명: " + (s.eventName || "-"));
+    L.push("· 일정: " + (s.scheduleText || "-"));
+    L.push("· 장소: " + (s.location || "-"));
+    L.push("· 악기·파트: " + (s.partsText || "-"));
+    L.push("· 페이: " + s.payAmount + (s.payTax ? " (" + s.payTax + ")" : ""));
+    return L.join("\n");
+  }
+
+  async function copyText(btn){
+    const text = btn.getAttribute("data-copy") || (lastSummary ? lastSummary.text : "");
+    if (!text) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e){ ok = false; }
+    if (!ok){
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e){ ok = false; }
+    }
+    const original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.textContent = ok ? "복사됨!" : "복사 실패";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = original; btn.classList.remove("copied"); }, 1600);
+  }
+  document.querySelectorAll(".msg-copy").forEach((btn) => {
+    btn.addEventListener("click", () => copyText(btn));
+  });
+
+  /* ---------- 서버 통신 (JSONP + no-cors POST) ---------- */
+  function endpointUrl(){
+    return CONFIG.endpoint + (CONFIG.endpoint.indexOf("?") >= 0 ? "&" : "?");
+  }
+
+  function jsonp(params, timeoutMs){
+    return new Promise((resolve, reject) => {
+      if (!CONFIG.endpoint) { reject(new Error("저장 서버가 연결되지 않았습니다.")); return; }
+      const cb = "__clx_cb_" + Math.random().toString(36).slice(2, 11);
+      const script = document.createElement("script");
+      let settled = false;
+      const timer = setTimeout(() => { finish(); reject(new Error("서버 응답 시간 초과")); }, timeoutMs || 20000);
+      function finish(){
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cb] = function(data){ finish(); resolve(data); };
+      script.onerror = function(){ finish(); reject(new Error("서버에 연결하지 못했습니다.")); };
+      const qs = Object.keys(params).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+      script.src = endpointUrl() + "callback=" + cb + "&" + qs + "&_=" + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
+  async function postNoCors(payload){
+    await fetch(CONFIG.endpoint, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  /* ---------- 제출 상태 UI ---------- */
+  const submitStatus = $("#submitStatus"), submitFill = $("#submitFill"), submitStatusText = $("#submitStatusText"),
+        submitBtn = $("#submitBtn"), submitSpinner = $("#submitSpinner"), submitBtnText = $("#submitBtnText"),
+        submitError = $("#submitError");
+
+  function updateStatus(text, pct){
+    submitStatus.hidden = false;
+    submitStatusText.textContent = text;
+    if (typeof pct === "number") submitFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  }
+  function setSubmittingUI(on){
+    submitBtn.disabled = on;
+    submitSpinner.hidden = !on;
+    submitBtnText.textContent = on ? "제출 중…" : "의뢰서 제출하기";
+    if (!on){ submitStatus.hidden = true; submitFill.style.width = "0%"; }
+  }
+  function showSubmitError(msg){
+    submitError.textContent = msg;
+    submitError.classList.add("show");
+    try { submitError.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+  }
+
+  /* ---------- 최종 제출 ---------- */
+  function buildPayload(rid, s){
+    return {
+      action: "finalizeRequest",
+      requestId: rid,
+      requestType: s.requestType,
+      organization: s.organization,
+      managerName: s.managerName,
+      phone: s.phone,
+      email: s.email,
+      fields: s.fields,
+      eventName: s.eventName,
+      eventDate: s.date,
+      timeStart: s.timeStart,
+      timeEnd: s.timeEnd,
+      timeMemo: s.timeMemo,
+      scheduleType: s.scheduleType,
+      weekdays: s.weekdays,
+      period: s.period,
+      location: s.location,
+      parts: s.parts,
+      education: s.education,
+      experience: s.experience,
+      genderAge: s.genderAge,
+      videoRequired: s.videoRequired,
+      videoNote: s.videoNote,
+      otherConditions: s.otherConditions,
+      payMode: s.payMode,
+      payAmount: s.payAmount,
+      payTax: s.payTax,
+      paySchedule: s.paySchedule,
+      rehearsal: s.rehearsal,
+      rehearsalDetail: s.rehearsalDetail,
+      scoreDate: s.scoreDate,
+      extraRequest: s.extraRequest,
+      privacyAgree: true
+    };
+  }
+
+  async function waitForSaved(rid){
+    // no-cors POST 는 응답을 읽을 수 없으므로, JSONP 로 '의뢰 관리' 시트에 행이 생겼는지 확인한다.
+    let lastErr = null;
+    const delays = [1200, 1800, 2400, 2600, 3000, 3000, 3500, 3500, 4000, 4000, 4500, 5000];
+    for (let i = 0; i < delays.length; i++){
+      await sleep(delays[i]);
+      try {
+        const v = await jsonp({ action: "verifyRequest", requestId: rid }, 15000);
+        if (v && v.ok && v.found) return { ok: true, warning: v.warning || null };
+        if (v && v.error) lastErr = v.error;
+      } catch (err){
+        lastErr = lastErr || "서버 응답을 받지 못했습니다.";
+      }
+    }
+    throw new Error(lastErr || "저장 확인에 실패했습니다. 잠시 후 다시 제출해 주세요. (같은 접수번호로 중복 저장되지 않습니다)");
+  }
+
+  async function handleSubmit(ev){
+    ev.preventDefault();
+    if (state.submitting) return;
+    submitError.classList.remove("show");
+    clearAllErrors();
+    const bad = validateForm();
+    if (bad.length){
+      bad.forEach((b) => showFieldError(b[0], b[1], b[2]));
+      const first = document.getElementById(bad[0][0]);
+      if (first){
+        const target = (bad[0][2] && first.querySelector(bad[0][2])) || first;
+        try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
+        const f = target.matches && target.matches("input,textarea,select,button") ? target : (target.querySelector ? target.querySelector("input,textarea,select,button") : null);
+        if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch(e){} }
+      }
+      return;
+    }
+
+    state.submitting = true;
+    setSubmittingUI(true);
+    const summary = buildSummaryObject();
+
+    try {
+      if (!state.requestId){
+        // 저장 서버가 연결되어 있으면 서버에서 오늘 순번의 접수번호를 발급받는다 (실패 시 화면에서 생성)
+        let rid = "";
+        if (!DEMO){
+          try {
+            const issued = await jsonp({ action: "issueRequestNo" }, 8000);
+            if (issued && issued.ok && issued.requestId) rid = issued.requestId;
+          } catch (e){ rid = ""; }
+        }
+        state.requestId = rid || makeRid();
+      }
+      const rid = state.requestId;
+
+      if (DEMO){
+        updateStatus("의뢰서 접수 중…", 100);
+        await sleep(650);
+        showDone({ rid: rid, preview: true, summary: summary });
+        return;
+      }
+
+      updateStatus("의뢰서 저장 중…", 100);
+      await postNoCors(buildPayload(rid, summary));
+      updateStatus("저장 확인 중…", 100);
+      const saved = await waitForSaved(rid);
+      showDone({ rid: rid, preview: false, summary: summary, warning: saved.warning });
+    } catch (err){
+      console.error(err);
+      showSubmitError((err && err.message) || "제출 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      state.submitting = false;
+      setSubmittingUI(false);
+    }
+  }
+
+  form.addEventListener("submit", handleSubmit);
+
+  /* ---------- 완료 화면 ---------- */
+  const doneScreen = $("#doneScreen"), doneRef = $("#doneRef"), doneSummary = $("#doneSummary"),
+        doneMsgText = $("#doneMsgText"), donePreview = $("#donePreview"), donePreviewActions = $("#donePreviewActions"),
+        doneNote = $("#doneNote"), introBox = $("#introBox"), pageFoot = $("#pageFoot"), demoBar = $("#demoBar");
+
+  function showDone(info){
+    state.done = true;
+    const s = info.summary;
+    doneRef.textContent = info.rid;
+    const rows = [
+      ["의뢰 구분", s.requestTypeText],
+      ["담당자", s.managerName + (s.email ? "\n" + s.email : "")],
+      ["연락처", s.phone],
+      ["의뢰 분야", s.fieldsText],
+      ["행사명", s.eventName],
+      ["일정", s.scheduleText],
+      ["장소", s.location],
+      ["악기 · 파트", s.partsText],
+      ["페이", s.payAmount + (s.payTax ? " · " + s.payTax : "")]
+    ];
+    doneSummary.innerHTML = rows.map((r) => '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>').join("");
+    const text = buildSummaryText(s, info.rid);
+    lastSummary = { text: text };
+    doneMsgText.textContent = text;
+    document.querySelectorAll(".msg-copy").forEach((b) => b.setAttribute("data-copy", text));
+    donePreview.hidden = !info.preview;
+    donePreviewActions.hidden = !info.preview;
+    if (info.preview){
+      doneNote.hidden = true;
+    } else {
+      doneNote.hidden = false;
+      doneNote.textContent = info.warning ? ("참고: " + info.warning) : "제출하신 내용은 클래시움 구인 · 섭외 의뢰 관리 시트에 안전하게 저장되었습니다.";
+    }
+    introBox.hidden = true;
+    form.hidden = true;
+    pageFoot.hidden = true;
+    if (demoBar) demoBar.hidden = true;
+    doneScreen.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  $("#btnBackToForm").addEventListener("click", () => {
+    doneScreen.hidden = true;
+    introBox.hidden = false;
+    form.hidden = false;
+    pageFoot.hidden = false;
+    if (DEMO && demoBar) demoBar.hidden = false;
+    state.done = false;
+    state.requestId = null;
+    window.scrollTo(0, 0);
+  });
+
+  /* ---------- 공통 입력 이벤트 ---------- */
+  form.addEventListener("input", (ev) => {
+    state.dirty = true;
+    const fld = ev.target.closest(".field");
+    if (fld) fld.classList.remove("invalid");
+  });
+  form.addEventListener("change", (ev) => {
+    state.dirty = true;
+    const fld = ev.target.closest(".field");
+    if (fld) fld.classList.remove("invalid");
+  });
+
+  /* ---------- 초기화 ---------- */
+  if (DEMO) demoBar.hidden = false;
+  initCalendar();
+  populateDays(state.cal.y, state.cal.m, null);
+  renderParts();
+  syncVisibility();
+  document.querySelectorAll(".js-insta-handle").forEach((el) => { el.textContent = INSTAGRAM_HANDLE; });
+
+  // 작성 중 이탈 경고 (제출 전 데이터 보호)
+  window.addEventListener("beforeunload", (ev) => {
+    if (!state.done && state.dirty && !DEMO){
+      ev.preventDefault();
+      ev.returnValue = "";
+      return "";
+    }
+  });
+})();
+</script>
+</body>
+</html>

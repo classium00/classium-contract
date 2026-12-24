@@ -215,6 +215,9 @@ select{
 .warn-box p{margin:0 0 7px; font-size:12.5px; line-height:1.7; color:#3b3b3b}
 .warn-box p:last-child{margin-bottom:0}
 .warn-box b{font-weight:700; color:var(--ink)}
+.warn-divider{height:1px; background:var(--line-2); margin:13px 0 11px}
+.warn-subtitle{font-size:12.5px; font-weight:700; color:var(--ink); margin:0 0 6px; letter-spacing:-.01em; line-height:1.45; display:flex; align-items:center; gap:7px}
+.warn-subtitle::before{content:""; width:4px; height:4px; background:#141414; transform:rotate(45deg); flex:0 0 auto}
 
 /* ---------- 제출 ---------- */
 .submit-area{padding-top:26px}
@@ -487,23 +490,26 @@ select{
       </div>
     </section>
 
-    <!-- 14 철회 제한 확인 -->
+    <!-- 14 철회 제한 · 거래처 직거래 금지 확인 -->
     <section class="field" id="f-withdraw">
-      <div class="f-head"><span class="f-num">14</span><div class="f-title">선정 후 지원 철회 제한 및 향후 지원 제한 확인<span class="tag req">필수</span></div></div>
+      <div class="f-head"><span class="f-num">14</span><div class="f-title">선정 후 지원 철회 제한 및 거래처 직거래 금지 확인<span class="tag req">필수</span></div></div>
       <div class="field-body">
         <div class="warn-box">
           <div class="warn-title">선정 후 지원 철회 제한 및 향후 지원 제한 안내</div>
           <p>클래시움은 지원자 한 분 한 분의 일정을 확보하고 무대를 준비하기 때문에, 최종 선정 이후의 지원 철회는 다른 지원자와 공연 운영에 큰 영향을 줍니다.</p>
           <p>최종 선정 후 <b>특별한 사유 없이 지원을 철회</b>하는 경우가 <b>2회 이상</b> 발생하면, 향후 클래시움의 모든 모집(연주 · 반주 · 강사 · 대타 등)에서 지원이 제한될 수 있습니다.</p>
           <p>지원 일정과 활동 가능 여부를 충분히 검토하신 후 신중하게 지원해 주시기 바랍니다.</p>
+          <div class="warn-divider" role="presentation"></div>
+          <div class="warn-subtitle">거래처 개별 접촉 · 직거래 금지</div>
+          <p>클래시움을 통해 연결된 거래처(기관 · 업체 · 개인 의뢰인)와 클래시움의 사전 동의 없이 <b>개별 연락을 통해 연장 · 추가 일정 · 재섭외 등 직거래(우회 수임)를 진행할 수 없습니다.</b> 모든 일정 변경 및 추가 협의는 반드시 <b>클래시움을 통해 진행</b>해야 하며, 이를 위반할 경우 <b>향후 클래시움의 모든 활동 배정이 제한</b>됩니다.</p>
           <p>※ 악보 등 업무에 필요한 자료의 제공 시기와 페이 지급 일정은 거래처 및 내규에 따르며, 공고마다 상이할 수 있습니다.</p>
         </div>
         <label class="check-card">
           <input type="checkbox" id="ckWithdraw">
           <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="check-text">네, 위 내용을 충분히 숙지하였으며 신중히 지원할 것을 확인·동의합니다.</span>
+          <span class="check-text">네, 위 내용을 충분히 숙지하였으며 신중히 지원할 것을 확인·동의합니다. 또한 거래처 개별 접촉 및 직거래 금지 안내를 확인했으며 이에 동의합니다.</span>
         </label>
-        <div class="err-msg" id="err-withdraw">위 내용을 확인하고 동의에 체크해 주세요.</div>
+        <div class="err-msg" id="err-withdraw">철회 제한 및 직거래 금지 안내를 확인하고 동의에 체크해 주세요.</div>
       </div>
     </section>
 
@@ -1152,7 +1158,7 @@ const SMS_NUMBER_RAW = SMS_PHONE.replace(/\D/g, "");
     if (!state.photo) bad.push(["f-photo", "프로필 사진을 첨부해 주세요."]);
     if (!fProfile.value.trim()) bad.push(["f-profile", "간단한 프로필을 입력해 주세요."]);
     if (collectLinks().some((l) => !/^https?:\/\/\S+\.\S+/i.test(l))) bad.push(["f-video", "올바른 영상 링크(https://…)를 입력해 주세요."]);
-    if (!ckWithdraw.checked) bad.push(["f-withdraw", "위 내용을 확인하고 동의에 체크해 주세요."]);
+    if (!ckWithdraw.checked) bad.push(["f-withdraw", "철회 제한 및 직거래 금지 안내를 확인하고 동의에 체크해 주세요."]);
     if (!ckPrivacy.checked) bad.push(["f-privacy", "개인정보 수집 및 이용에 동의해 주세요."]);
     return bad;
   }

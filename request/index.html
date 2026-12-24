@@ -359,16 +359,18 @@ select{
     <section class="field" id="f-field">
       <div class="f-head"><span class="f-num">04</span><div class="f-title">의뢰 분야 · 행사명 · 담당 업무<span class="tag req">필수</span></div></div>
       <div class="field-body">
-        <div class="sub-q">의뢰 분야<span class="tag req">필수</span><span class="mini-hint">여러 개 선택 가능</span></div>
-        <div class="chips" id="fieldChips" role="group" aria-label="의뢰 분야">
-          <label class="chip"><input type="checkbox" name="fields" value="합창단 반주"><span>합창단 반주</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="공연 연주"><span>공연 연주</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="웨딩 연주"><span>웨딩 연주</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="행사(실내)"><span>행사(실내)</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="행사(실외)"><span>행사(실외)</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="레슨 · 강사 대타"><span>레슨 · 강사 대타</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="교회 · 예배"><span>교회 · 예배</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="기타"><span>기타</span></label>
+        <div class="sub-q">의뢰 분야<span class="tag req">필수</span><span class="mini-hint">1개 선택</span></div>
+        <div class="chips" id="fieldChips" role="radiogroup" aria-label="의뢰 분야">
+          <label class="chip"><input type="radio" name="fields" value="합창단 반주"><span>합창단 반주</span></label>
+          <label class="chip"><input type="radio" name="fields" value="콩쿨 반주"><span>콩쿨 반주</span></label>
+          <label class="chip"><input type="radio" name="fields" value="피아노 반주"><span>피아노 반주</span></label>
+          <label class="chip"><input type="radio" name="fields" value="공연 연주"><span>공연 연주</span></label>
+          <label class="chip"><input type="radio" name="fields" value="웨딩 연주"><span>웨딩 연주</span></label>
+          <label class="chip"><input type="radio" name="fields" value="행사(실내)"><span>행사(실내)</span></label>
+          <label class="chip"><input type="radio" name="fields" value="행사(실외)"><span>행사(실외)</span></label>
+          <label class="chip"><input type="radio" name="fields" value="레슨 · 강사 대타"><span>레슨 · 강사 대타</span></label>
+          <label class="chip"><input type="radio" name="fields" value="교회 · 예배"><span>교회 · 예배</span></label>
+          <label class="chip"><input type="radio" name="fields" value="기타"><span>기타</span></label>
         </div>
         <div class="sub-field" id="fieldEtcWrap" hidden>
           <input type="text" id="fFieldEtc" maxlength="60" placeholder="의뢰 분야를 직접 적어 주세요">
@@ -387,7 +389,7 @@ select{
           <p class="helper">연주할 곡을 적어 주세요. 아직 정해지지 않았다면 <b>'미정'</b>이라고 적거나 예상 장르 · 곡 수를 적어 주세요.</p>
         </div>
 
-        <div class="err-msg" id="err-field">의뢰 분야를 하나 이상 선택해 주세요.</div>
+        <div class="err-msg" id="err-field">의뢰 분야를 1개 선택해 주세요.</div>
       </div>
     </section>
 
@@ -927,7 +929,7 @@ const CONFIG = {
 
   /* ---------- 표시/숨김 (선택에 따라 달라지는 입력칸) ---------- */
   // 이 분야를 하나라도 선택하면 '연주곡 / 레퍼토리' 칸이 나타납니다.
-  const REPERTOIRE_FIELDS = ["합창단 반주", "공연 연주", "웨딩 연주", "행사(실내)", "행사(실외)", "교회 · 예배"];
+  const REPERTOIRE_FIELDS = ["합창단 반주", "콩쿨 반주", "피아노 반주", "공연 연주", "웨딩 연주", "행사(실내)", "행사(실외)", "교회 · 예배"];
   function needsRepertoire(){
     return checksVal("fields").some((v) => REPERTOIRE_FIELDS.indexOf(v) >= 0);
   }
@@ -1108,7 +1110,7 @@ const CONFIG = {
 
     // 04 의뢰 분야 · 행사명 · 담당 업무
     const flds = checksVal("fields");
-    if (!flds.length) bad.push(["f-field", "의뢰 분야를 하나 이상 선택해 주세요.", "#fieldChips"]);
+    if (!flds.length) bad.push(["f-field", "의뢰 분야를 1개 선택해 주세요.", "#fieldChips"]);
     else if (flds.includes("기타") && !fFieldEtc.value.trim()) bad.push(["f-field", "기타 분야를 직접 입력해 주세요.", "#fFieldEtc"]);
     else if (!fEventName.value.trim()) bad.push(["f-field", "행사명 또는 진행 내용을 입력해 주세요.", "#fEventName"]);
     else if (!fWork.value.trim()) bad.push(["f-field", "담당 업무 내용을 입력해 주세요.", "#fWork"]);

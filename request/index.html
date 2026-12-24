@@ -222,6 +222,17 @@ select{
 .warn-box p:last-child{margin-bottom:0}
 .warn-box b{font-weight:700; color:var(--ink)}
 
+/* ---------- 진행 · 정산 · 재섭외 안내 ---------- */
+.guide-box{border:1px solid #141414; border-left:4px solid #141414; border-radius:4px; background:#fff; padding:15px 16px; margin-bottom:12px}
+.guide-box .g-title{font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 12px; letter-spacing:-.01em; line-height:1.45}
+.g-item{position:relative; padding-left:13px}
+.g-item + .g-item{margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.g-item::before{content:""; position:absolute; left:0; top:7px; width:5px; height:5px; background:#141414; transform:rotate(45deg)}
+.g-k{font-size:13px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.45}
+.g-p{margin:3px 0 0; font-size:12.5px; line-height:1.7; color:#3b3b3b}
+.g-p b{font-weight:700; color:var(--ink)}
+.g-note{color:var(--ink-3)}
+
 /* ---------- 제출 ---------- */
 .submit-area{padding-top:26px}
 .submit-note{margin:0 0 14px; font-size:12px; color:var(--ink-3); line-height:1.65; text-align:center}
@@ -593,9 +604,9 @@ select{
       </div>
     </section>
 
-    <!-- 12 개인정보 동의 -->
+    <!-- 12 개인정보 동의 · 진행 안내 -->
     <section class="field" id="f-privacy">
-      <div class="f-head"><span class="f-num">12</span><div class="f-title">개인정보 수집·이용 동의<span class="tag req">필수</span></div></div>
+      <div class="f-head"><span class="f-num">12</span><div class="f-title">개인정보 수집·이용 및 진행 안내 동의<span class="tag req">필수</span></div></div>
       <div class="field-body">
         <div class="warn-box soft">
           <div class="warn-title">개인정보 수집·이용 안내</div>
@@ -604,12 +615,32 @@ select{
           <p>· 보유 기간: 의뢰 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
           <p>· 동의를 거부할 수 있으나, 필수 항목에 동의하지 않을 경우 의뢰 접수가 제한됩니다.</p>
         </div>
+        <div class="guide-box">
+          <div class="g-title">진행 · 정산 · 재섭외 안내</div>
+          <div class="g-item">
+            <div class="g-k">결제 · 정산 일원화</div>
+            <p class="g-p">모든 섭외 비용의 정산(원천징수 3.3% 처리 · 세금계산서 발행 포함)은 <b>클래시움을 통해 일괄 진행</b>됩니다. <span class="g-note">(에이전시 매칭 · 관리 수수료 포함 기준)</span></p>
+          </div>
+          <div class="g-item">
+            <div class="g-k">소통 및 추가 · 연장 섭외</div>
+            <p class="g-p">원활한 현장 진행을 위해 <b>클래시움 담당자가 포함된 단체 채팅방</b>으로 소통하며, 일정 변경 · 연장 · 추가 섭외 및 추후 재섭외는 반드시 <b>클래시움을 통해 진행</b>해 주세요.</p>
+          </div>
+          <div class="g-item">
+            <div class="g-k">안정적 진행 지원</div>
+            <p class="g-p">배정된 연주자 · 강사의 부득이한 결원 발생 시 클래시움에서 <b>동급 인력의 대체 매칭을 우선 지원</b>합니다.</p>
+          </div>
+        </div>
         <label class="check-card">
           <input type="checkbox" id="ckPrivacy">
           <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="check-text">네, 개인정보 수집 및 이용에 동의합니다.</span>
         </label>
-        <div class="err-msg" id="err-privacy">개인정보 수집 및 이용에 동의해 주세요.</div>
+        <label class="check-card">
+          <input type="checkbox" id="ckGuide">
+          <span class="box"><svg viewBox="0 0 14 12" fill="none"><path d="M1.2 6.4l3.6 3.6L12.8 1.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="check-text">네, 진행 · 정산 · 재섭외 안내를 확인했으며 이에 동의합니다.</span>
+        </label>
+        <div class="err-msg" id="err-privacy">개인정보 수집 및 이용, 진행 · 정산 · 재섭외 안내에 동의해 주세요.</div>
       </div>
     </section>
 
@@ -897,7 +928,7 @@ const CONFIG = {
         fPlace = $("#fPlace"), fEduEtc = $("#fEduEtc"), fExpEtc = $("#fExpEtc"), fGenderAge = $("#fGenderAge"),
         fVideoNote = $("#fVideoNote"), fOtherCond = $("#fOtherCond"), fPayAmount = $("#fPayAmount"),
         fPaySchedule = $("#fPaySchedule"), fRehDetail = $("#fRehDetail"), fScoreDate = $("#fScoreDate"),
-        fExtra = $("#fExtra"), ckPrivacy = $("#ckPrivacy");
+        fExtra = $("#fExtra"), ckPrivacy = $("#ckPrivacy"), ckGuide = $("#ckGuide");
 
   function radios(name){ return Array.from(document.querySelectorAll('input[name="' + name + '"]')); }
   function radioVal(name){ const el = radios(name).find((r) => r.checked); return el ? el.value : ""; }
@@ -1154,8 +1185,11 @@ const CONFIG = {
     // 10 리허설 (선택)
     if (radioVal("rehearsal") === "있음" && !fRehDetail.value.trim()) bad.push(["f-etc", "리허설 일정과 장소를 입력해 주세요.", "#fRehDetail"]);
 
-    // 12 개인정보 동의
-    if (!ckPrivacy.checked) bad.push(["f-privacy", "개인정보 수집 및 이용에 동의해 주세요.", ""]);
+    // 12 개인정보 동의 · 진행 안내
+    const agreeMissing = [];
+    if (!ckPrivacy.checked) agreeMissing.push("개인정보 수집 및 이용");
+    if (!ckGuide.checked) agreeMissing.push("진행 · 정산 · 재섭외 안내");
+    if (agreeMissing.length) bad.push(["f-privacy", agreeMissing.join(", ") + "에 동의해 주세요.", ckPrivacy.checked ? "#ckGuide" : "#ckPrivacy"]);
 
     return bad;
   }

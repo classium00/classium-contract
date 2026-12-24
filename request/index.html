@@ -109,7 +109,7 @@ select{
 .sub-q .tag{margin-left:6px}
 .sub-q .mini-hint{font-size:11px; font-weight:500; color:var(--ink-3); margin-left:6px; letter-spacing:0}
 .sub-field{margin-top:9px}
-#orgWrap, #recurWrap{margin-top:16px}
+#orgWrap, #recurWrap, #repertoireWrap{margin-top:16px}
 
 /* ---------- 세그먼트 선택 (2지선다) ---------- */
 .seg{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line-2); border-radius:5px; overflow:hidden; background:#fff}
@@ -135,6 +135,14 @@ select{
 }
 .chip input:checked + span{background:#141414; border-color:#141414; color:#fff}
 .chip input:focus-visible + span{outline:2px solid #141414; outline-offset:2px}
+
+/* ---------- 선택한 여러 날짜 목록 ---------- */
+.date-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+.date-chips:empty{display:none}
+.date-chip{display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 9px 0 14px; border:1px solid #141414; border-radius:20px; background:#141414; color:#fff; font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; font-variant-numeric:tabular-nums}
+.date-chip .x{display:inline-grid; place-items:center; width:21px; height:21px; border-radius:50%; background:rgba(255,255,255,.2); font-size:10px; font-weight:700; line-height:1}
+.date-chip:active{opacity:.8}
+.date-chip:focus-visible{outline:2px solid #141414; outline-offset:2px}
 
 /* ---------- 달력 ---------- */
 .date-display{
@@ -349,13 +357,15 @@ select{
 
     <!-- 04 의뢰 분야 · 행사명 -->
     <section class="field" id="f-field">
-      <div class="f-head"><span class="f-num">04</span><div class="f-title">의뢰 분야 · 행사명<span class="tag req">필수</span></div></div>
+      <div class="f-head"><span class="f-num">04</span><div class="f-title">의뢰 분야 · 행사명 · 담당 업무<span class="tag req">필수</span></div></div>
       <div class="field-body">
         <div class="sub-q">의뢰 분야<span class="tag req">필수</span><span class="mini-hint">여러 개 선택 가능</span></div>
         <div class="chips" id="fieldChips" role="group" aria-label="의뢰 분야">
           <label class="chip"><input type="checkbox" name="fields" value="합창단 반주"><span>합창단 반주</span></label>
           <label class="chip"><input type="checkbox" name="fields" value="공연 연주"><span>공연 연주</span></label>
-          <label class="chip"><input type="checkbox" name="fields" value="웨딩 · 행사 연주"><span>웨딩 · 행사 연주</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="웨딩 연주"><span>웨딩 연주</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="행사(실내)"><span>행사(실내)</span></label>
+          <label class="chip"><input type="checkbox" name="fields" value="행사(실외)"><span>행사(실외)</span></label>
           <label class="chip"><input type="checkbox" name="fields" value="레슨 · 강사 대타"><span>레슨 · 강사 대타</span></label>
           <label class="chip"><input type="checkbox" name="fields" value="교회 · 예배"><span>교회 · 예배</span></label>
           <label class="chip"><input type="checkbox" name="fields" value="기타"><span>기타</span></label>
@@ -366,6 +376,17 @@ select{
         <div class="sub-q">행사명 · 상세 내용<span class="tag req">필수</span></div>
         <input type="text" id="fEventName" maxlength="100" placeholder="예: ○○합창단 정기연주회 / 매주 화요일 피아노 레슨">
         <p class="helper">행사명이 없다면 진행할 내용을 적어 주세요.</p>
+
+        <div class="sub-q">담당 업무 내용<span class="tag req">필수</span></div>
+        <textarea id="fWork" maxlength="800" placeholder="예)&#10;· 정기연주회 연습 3회 · 본공연 반주&#10;· 행사 BGM 연주 2세션 (각 40분)&#10;· 초등 피아노 레슨 대타 3타임"></textarea>
+        <p class="helper">어떤 업무를 하면 되는지 구체적으로 적어 주세요. 연습 · 리허설 횟수, 연주 시간, 레슨 대상과 인원 등을 함께 적어 주시면 좋습니다.</p>
+
+        <div id="repertoireWrap" hidden>
+          <div class="sub-q">연주곡 / 레퍼토리<span class="tag req">필수</span></div>
+          <textarea id="fRepertoire" class="ta-sm" maxlength="600" placeholder="예) 모차르트 레퀴엠 전곡 / 재즈 스탠더드 2곡 / 캐럴 3곡 / 아직 정해지지 않았다면 '미정'"></textarea>
+          <p class="helper">연주할 곡을 적어 주세요. 아직 정해지지 않았다면 <b>'미정'</b>이라고 적거나 예상 장르 · 곡 수를 적어 주세요.</p>
+        </div>
+
         <div class="err-msg" id="err-field">의뢰 분야를 하나 이상 선택해 주세요.</div>
       </div>
     </section>
@@ -374,7 +395,7 @@ select{
     <section class="field" id="f-schedule">
       <div class="f-head"><span class="f-num">05</span><div class="f-title">일정<span class="tag req">필수</span></div></div>
       <div class="field-body">
-        <div class="sub-q">날짜<span class="tag req">필수</span></div>
+        <div class="sub-q">날짜<span class="tag req">필수</span><span class="mini-hint" id="dateModeHint">여러 개 선택 가능</span></div>
         <div class="date-display" id="dateDisplay">
           <span class="date-value empty" id="dateValue">날짜를 선택해 주세요</span>
           <svg class="date-ico" viewBox="0 0 18 18" fill="none" stroke="#141414" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3.5" width="14" height="12.5" rx="1.5"/><path d="M2 7.5h14M6 1.8v3.4M12 1.8v3.4"/></svg>
@@ -392,6 +413,8 @@ select{
           </div>
           <div class="cal-grid" id="calGrid" role="grid" aria-label="의뢰 일정 달력"></div>
         </div>
+        <div class="date-chips" id="dateChips" aria-label="선택한 날짜"></div>
+        <p class="helper" id="dateHelper">달력에서 날짜를 누르면 선택되고, 다시 누르면 해제됩니다. 날짜를 여러 개 선택할 수 있습니다.</p>
 
         <div class="sub-q">시간<span class="tag req">필수</span></div>
         <div class="time-row">
@@ -400,7 +423,7 @@ select{
           <input type="time" id="fTimeEnd" aria-label="종료 시간">
         </div>
         <input type="text" id="fTimeMemo" class="time-note" maxlength="60" placeholder="시간 메모 (선택) — 예: 리허설 포함, 오후 3시경">
-        <p class="helper">시간이 정해지지 않았다면 시작 시간 대신 시간 메모를 적어 주세요.</p>
+        <p class="helper">시간이 정해지지 않았다면 시작 시간 대신 시간 메모를 적어 주세요. 일정이 여러 개면 위 시간이 모든 날짜에 공통으로 적용되고, 날짜마다 다르면 시간 메모에 적어 주세요.</p>
 
         <div class="sub-q">진행 구분<span class="tag req">필수</span></div>
         <div class="seg" id="schedSeg" role="radiogroup" aria-label="진행 구분">
@@ -420,7 +443,7 @@ select{
           </div>
           <div class="sub-q">기간<span class="tag req">필수</span></div>
           <input type="text" id="fPeriod" maxlength="80" placeholder="예: 2027-01-05 ~ 2027-02-23 / 추후 협의">
-          <p class="helper">정기 의뢰는 첫 일정 날짜를 위 달력에서 선택해 주세요.</p>
+          <p class="helper">정기 의뢰는 위 달력에서 <b>첫 일정 날짜</b>를 선택해 주세요.</p>
         </div>
         <div class="err-msg" id="err-schedule">날짜를 선택해 주세요.</div>
       </div>
@@ -574,7 +597,7 @@ select{
       <div class="field-body">
         <div class="warn-box soft">
           <div class="warn-title">개인정보 수집·이용 안내</div>
-          <p>· 수집 항목: 담당자 성함, 연락처, 이메일, 단체·기관명, 의뢰 내용(분야 · 일정 · 장소 · 조건 · 페이 등)</p>
+          <p>· 수집 항목: 담당자 성함, 연락처, 이메일, 단체·기관명, 의뢰 내용(분야 · 업무 · 연주곡 · 일정 · 장소 · 조건 · 페이 등)</p>
           <p>· 이용 목적: 섭외 의뢰 검토, 연주자 · 강사 매칭 및 안내 연락</p>
           <p>· 보유 기간: 의뢰 처리 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
           <p>· 동의를 거부할 수 있으나, 필수 항목에 동의하지 않을 경우 의뢰 접수가 제한됩니다.</p>
@@ -697,7 +720,7 @@ const CONFIG = {
   const MAX_YEAR = MIN_YEAR + 3;
 
   const state = {
-    date: null,                         // {y,m,d}
+    dates: [],                          // [{y,m,d}, ...] 선택한 일정 날짜 (오름차순)
     cal: { y: TODAY.getFullYear(), m: TODAY.getMonth() + 1 },
     parts: [{ key: 1, name: "", count: 1 }],
     nextPartKey: 2,
@@ -727,7 +750,7 @@ const CONFIG = {
   /* ---------- 달력 ---------- */
   const calPrev = $("#calPrev"), calNext = $("#calNext"), calTitle = $("#calTitle"),
         calGrid = $("#calGrid"), selYear = $("#selYear"), selMonth = $("#selMonth"), selDay = $("#selDay"),
-        dateValue = $("#dateValue");
+        dateValue = $("#dateValue"), dateChips = $("#dateChips");
 
   function initCalendar(){
     let yOpts = "";
@@ -767,22 +790,56 @@ const CONFIG = {
     for (let i = 0; i < firstDow; i++) html += '<div class="cal-day blank"></div>';
     const dim = daysInMonth(y, m);
     for (let d = 1; d <= dim; d++){
-      const sel = state.date && state.date.y === y && state.date.m === m && state.date.d === d;
+      const sel = state.dates.some((o) => o.y === y && o.m === m && o.d === d);
       const isToday = TODAY.getFullYear() === y && TODAY.getMonth() + 1 === m && TODAY.getDate() === d;
       html += '<button type="button" class="cal-day' + (sel ? " sel" : "") + (isToday ? " today" : "") + '" data-d="' + d + '" aria-label="' + y + "년 " + m + "월 " + d + "일 " + weekdayKo(y, m, d) + '요일"' + (sel ? ' aria-pressed="true"' : "") + ">" + d + "</button>";
     }
     calGrid.innerHTML = html;
   }
 
-  function selectDate(y, m, d){
-    state.date = { y: y, m: m, d: d };
-    state.dirty = true;
-    dateValue.textContent = fmtDate(state.date);
-    dateValue.classList.remove("empty");
+  const dateKeyOf = (o) => o.y + "-" + pad2(o.m) + "-" + pad2(o.d);
+  const sortDates = (arr) => arr.slice().sort((a, b) => (a.y - b.y) || (a.m - b.m) || (a.d - b.d));
+
+  function renderDateDisplay(){
+    const n = state.dates.length;
+    if (!n){
+      dateValue.textContent = "날짜를 선택해 주세요";
+      dateValue.classList.add("empty");
+    } else {
+      dateValue.textContent = fmtDate(state.dates[0]) + (n > 1 ? " 외 " + (n - 1) + "개" : "");
+      dateValue.classList.remove("empty");
+    }
+    dateChips.innerHTML = state.dates.map((o) =>
+      '<button type="button" class="date-chip" data-date="' + dateKeyOf(o) + '" aria-label="' + fmtDate(o) + ' 선택 해제">' + fmtDate(o) + '<span class="x" aria-hidden="true">✕</span></button>'
+    ).join("");
+  }
+
+  // 정기(매주 반복) 의뢰는 첫 일정 날짜 1개만 사용합니다.
+  function isRecurringMode(){ return radioVal("scheduleType") === "정기"; }
+
+  function syncDateViews(y, m, d){
     state.cal = { y: y, m: m };
-    populateDays(y, m, d);
+    populateDays(y, m, d || (state.dates.length ? state.dates[0].d : null));
     renderCalendar();
+    renderDateDisplay();
     clearFieldError("f-schedule");
+  }
+
+  // toggle=true: 선택된 날짜를 다시 누르면 해제 (달력 클릭)
+  // toggle=false: 이미 선택된 날짜는 그대로 둠 (연/월/일 빠른 선택)
+  function pickDate(y, m, d, toggle){
+    const key = dateKeyOf({ y: y, m: m, d: d });
+    const exists = state.dates.some((o) => dateKeyOf(o) === key);
+    if (isRecurringMode()){
+      state.dates = [{ y: y, m: m, d: d }];
+    } else if (exists){
+      if (toggle) state.dates = state.dates.filter((o) => dateKeyOf(o) !== key);
+    } else {
+      state.dates.push({ y: y, m: m, d: d });
+      state.dates = sortDates(state.dates);
+    }
+    state.dirty = true;
+    syncDateViews(y, m, d);
   }
 
   calPrev.addEventListener("click", () => {
@@ -798,36 +855,42 @@ const CONFIG = {
   calGrid.addEventListener("click", (ev) => {
     const btn = ev.target.closest(".cal-day[data-d]");
     if (!btn) return;
-    selectDate(state.cal.y, state.cal.m, parseInt(btn.dataset.d, 10));
+    pickDate(state.cal.y, state.cal.m, parseInt(btn.dataset.d, 10), true);
+  });
+  dateChips.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".date-chip");
+    if (!btn) return;
+    state.dates = state.dates.filter((o) => dateKeyOf(o) !== btn.dataset.date);
+    state.dirty = true;
+    renderDateDisplay();
+    renderCalendar();
   });
   selYear.addEventListener("change", () => {
     const y = parseInt(selYear.value, 10);
     if (!y) return;
     state.cal.y = y;
-    if (state.date) selectDate(y, state.cal.m, Math.min(state.date.d, daysInMonth(y, state.cal.m)));
-    else renderCalendar();
+    populateDays(y, state.cal.m, null);
+    renderCalendar();
   });
   selMonth.addEventListener("change", () => {
     const m = parseInt(selMonth.value, 10);
     if (!m) return;
     state.cal.m = m;
-    const curDay = state.date ? Math.min(state.date.d, daysInMonth(state.cal.y, m)) : 0;
-    populateDays(state.cal.y, m, curDay);
-    if (state.date){ selectDate(state.cal.y, m, curDay); }
-    else renderCalendar();
+    populateDays(state.cal.y, m, null);
+    renderCalendar();
   });
   selDay.addEventListener("change", () => {
     const d = parseInt(selDay.value, 10);
     if (!d) return;
     let m = parseInt(selMonth.value, 10);
-    if (!m){ m = state.cal.m; selMonth.value = String(m); populateDays(state.cal.y, m, d); }
-    selectDate(state.cal.y, m, d);
+    if (!m){ m = state.cal.m; selMonth.value = String(m); }
+    pickDate(state.cal.y, m, d, false);
   });
 
   /* ---------- 입력 요소 참조 ---------- */
   const form = $("#requestForm");
   const fOrg = $("#fOrg"), fManager = $("#fManager"), fPhone = $("#fPhone"), fEmail = $("#fEmail"),
-        fFieldEtc = $("#fFieldEtc"), fEventName = $("#fEventName"),
+        fFieldEtc = $("#fFieldEtc"), fEventName = $("#fEventName"), fWork = $("#fWork"), fRepertoire = $("#fRepertoire"),
         fTimeStart = $("#fTimeStart"), fTimeEnd = $("#fTimeEnd"), fTimeMemo = $("#fTimeMemo"), fPeriod = $("#fPeriod"),
         fPlace = $("#fPlace"), fEduEtc = $("#fEduEtc"), fExpEtc = $("#fExpEtc"), fGenderAge = $("#fGenderAge"),
         fVideoNote = $("#fVideoNote"), fOtherCond = $("#fOtherCond"), fPayAmount = $("#fPayAmount"),
@@ -863,10 +926,29 @@ const CONFIG = {
   }
 
   /* ---------- 표시/숨김 (선택에 따라 달라지는 입력칸) ---------- */
+  // 이 분야를 하나라도 선택하면 '연주곡 / 레퍼토리' 칸이 나타납니다.
+  const REPERTOIRE_FIELDS = ["합창단 반주", "공연 연주", "웨딩 연주", "행사(실내)", "행사(실외)", "교회 · 예배"];
+  function needsRepertoire(){
+    return checksVal("fields").some((v) => REPERTOIRE_FIELDS.indexOf(v) >= 0);
+  }
+
   function syncVisibility(){
     $("#orgWrap").hidden = radioVal("reqType") !== "단체·기관";
     $("#fieldEtcWrap").hidden = !checksVal("fields").includes("기타");
-    $("#recurWrap").hidden = radioVal("scheduleType") !== "정기";
+    const showRep = needsRepertoire();
+    $("#repertoireWrap").hidden = !showRep;
+    if (!showRep) fRepertoire.classList.remove("bad");
+    const recurring = radioVal("scheduleType") === "정기";
+    if (recurring && state.dates.length > 1){
+      state.dates = [state.dates[0]];
+      renderDateDisplay();
+      renderCalendar();
+    }
+    $("#dateModeHint").textContent = recurring ? "정기 · 시작 날짜 1개" : "여러 개 선택 가능";
+    $("#dateHelper").textContent = recurring
+      ? "정기 의뢰는 첫 일정 날짜 1개만 선택합니다. 매주 요일과 기간은 아래에서 입력해 주세요."
+      : "달력에서 날짜를 누르면 선택되고, 다시 누르면 해제됩니다. 날짜를 여러 개 선택할 수 있습니다.";
+    $("#recurWrap").hidden = !recurring;
     $("#eduEtcWrap").hidden = radioVal("edu") !== "기타";
     $("#expEtcWrap").hidden = radioVal("exp") !== "직접 입력";
     $("#gaWrap").hidden = radioVal("genderAge") !== "조건 있음";
@@ -1024,14 +1106,16 @@ const CONFIG = {
     if (!/^0\d{8,10}$/.test(digits)) bad.push(["f-contact", "담당자 연락처를 정확히 입력해 주세요. (예: 010-1234-5678)", "#fPhone"]);
     else if (fEmail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim())) bad.push(["f-contact", "이메일 주소 형식을 확인해 주세요.", "#fEmail"]);
 
-    // 04 의뢰 분야 · 행사명
+    // 04 의뢰 분야 · 행사명 · 담당 업무
     const flds = checksVal("fields");
     if (!flds.length) bad.push(["f-field", "의뢰 분야를 하나 이상 선택해 주세요.", "#fieldChips"]);
     else if (flds.includes("기타") && !fFieldEtc.value.trim()) bad.push(["f-field", "기타 분야를 직접 입력해 주세요.", "#fFieldEtc"]);
     else if (!fEventName.value.trim()) bad.push(["f-field", "행사명 또는 진행 내용을 입력해 주세요.", "#fEventName"]);
+    else if (!fWork.value.trim()) bad.push(["f-field", "담당 업무 내용을 입력해 주세요.", "#fWork"]);
+    else if (needsRepertoire() && !fRepertoire.value.trim()) bad.push(["f-field", "연주곡 · 레퍼토리를 입력해 주세요. (미정이면 '미정')", "#fRepertoire"]);
 
-    // 05 일정
-    if (!state.date) bad.push(["f-schedule", "의뢰 일정 날짜를 선택해 주세요.", "#dateDisplay"]);
+    // 05 일정 (여러 날짜 선택 가능)
+    if (!state.dates.length) bad.push(["f-schedule", "의뢰 일정 날짜를 선택해 주세요.", "#dateDisplay"]);
     else if (!fTimeStart.value && !fTimeMemo.value.trim()) bad.push(["f-schedule", "시간을 선택하거나 시간 메모를 입력해 주세요.", ".time-row"]);
     else if (fTimeEnd.value && !fTimeStart.value) bad.push(["f-schedule", "종료 시간만 입력하지 말고 시작 시간도 선택해 주세요.", ".time-row"]);
     else if (!radioVal("scheduleType")) bad.push(["f-schedule", "단발 · 정기 구분을 선택해 주세요.", "#schedSeg"]);
@@ -1083,8 +1167,10 @@ const CONFIG = {
     if (fTimeStart.value && fTimeEnd.value) times.push(fTimeStart.value + " ~ " + fTimeEnd.value);
     else if (fTimeStart.value) times.push(fTimeStart.value + " ~");
     if (fTimeMemo.value.trim()) times.push(fTimeMemo.value.trim());
-    let scheduleText = state.date ? fmtDate(state.date) : "";
-    if (times.length) scheduleText += " " + times.join(" · ");
+    const dateList = state.dates.map((o) => fmtDate(o));
+    const datesText = dateList.join(", ");
+    let scheduleText = datesText;
+    if (times.length) scheduleText += (scheduleText ? " " : "") + times.join(" · ");
     if (radioVal("scheduleType") === "정기"){
       const dow = checksVal("dow");
       scheduleText += " / 정기 · 매주 " + dow.join("·") + "요일" + (fPeriod.value.trim() ? " (" + fPeriod.value.trim() + ")" : "");
@@ -1097,6 +1183,7 @@ const CONFIG = {
     const payMode = radioVal("payMode");
     const payAmt = formatAmount(fPayAmount.value);
     const parts = collectParts();
+    const showRep = needsRepertoire();
 
     return {
       requestType: rt,
@@ -1108,7 +1195,10 @@ const CONFIG = {
       fields: fields,
       fieldsText: fields.join(", "),
       eventName: fEventName.value.trim(),
-      date: state.date ? fmtDate(state.date) : "",
+      workContent: fWork.value.trim(),
+      repertoire: showRep ? fRepertoire.value.trim() : "",
+      dates: dateList,
+      date: datesText,
       scheduleText: scheduleText,
       scheduleType: radioVal("scheduleType"),
       weekdays: checksVal("dow"),
@@ -1138,6 +1228,8 @@ const CONFIG = {
 
   let lastSummary = null;
 
+  const indentMultiline = (t) => String(t || "").replace(/\s*\n+\s*/g, "\n  ");
+
   function buildSummaryText(s, rid){
     const L = [];
     L.push("[클래시움] 구인·섭외 의뢰 접수");
@@ -1147,6 +1239,8 @@ const CONFIG = {
     if (s.email) L.push("· 이메일: " + s.email);
     L.push("· 의뢰 분야: " + (s.fieldsText || "-"));
     L.push("· 행사명: " + (s.eventName || "-"));
+    if (s.workContent) L.push("· 담당 업무: " + indentMultiline(s.workContent));
+    if (s.repertoire) L.push("· 연주곡 / 레퍼토리: " + indentMultiline(s.repertoire));
     L.push("· 일정: " + (s.scheduleText || "-"));
     L.push("· 장소: " + (s.location || "-"));
     L.push("· 악기·파트: " + (s.partsText || "-"));
@@ -1255,6 +1349,8 @@ const CONFIG = {
       email: s.email,
       fields: s.fields,
       eventName: s.eventName,
+      workContent: s.workContent,
+      repertoire: s.repertoire,
       eventDate: s.date,
       timeStart: s.timeStart,
       timeEnd: s.timeEnd,
@@ -1373,11 +1469,15 @@ const CONFIG = {
       ["연락처", s.phone],
       ["의뢰 분야", s.fieldsText],
       ["행사명", s.eventName],
+      ["담당 업무", s.workContent]
+    ];
+    if (s.repertoire) rows.push(["연주곡 / 레퍼토리", s.repertoire]);
+    rows.push(
       ["일정", s.scheduleText],
       ["장소", s.location],
       ["악기 · 파트", s.partsText],
       ["페이", s.payAmount + (s.payTax ? " · " + s.payTax : "")]
-    ];
+    );
     doneSummary.innerHTML = rows.map((r) => '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>').join("");
     const text = buildSummaryText(s, info.rid);
     lastSummary = { text: text };
@@ -1426,6 +1526,7 @@ const CONFIG = {
   if (DEMO) demoBar.hidden = false;
   initCalendar();
   populateDays(state.cal.y, state.cal.m, null);
+  renderDateDisplay();
   renderParts();
   syncVisibility();
   document.querySelectorAll(".js-insta-handle").forEach((el) => { el.textContent = INSTAGRAM_HANDLE; });
